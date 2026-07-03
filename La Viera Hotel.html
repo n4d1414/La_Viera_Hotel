@@ -1,0 +1,3174 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Viera Hotel – Hotel Mewah & Eksklusif</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<style>
+  :root {
+    --primary: #1a3c5e;
+    --primary-dark: #0f2a44;
+    --primary-light: #e8edf2;
+    --gold: #c9a96e;
+    --gold-light: #f5efe6;
+    --accent: #e85d3a;
+    --text: #2c3e50;
+    --text-muted: #7f8c8d;
+    --border: #dce1e6;
+    --bg: #f4f6f9;
+    --white: #ffffff;
+    --radius: 16px;
+    --radius-sm: 10px;
+    --shadow: 0 2px 16px rgba(0,0,0,0.06);
+    --shadow-md: 0 8px 32px rgba(0,0,0,0.10);
+    --shadow-lg: 0 16px 56px rgba(0,0,0,0.14);
+    --shadow-xl: 0 24px 80px rgba(0,0,0,0.18);
+    --font: 'Inter', 'Segoe UI', system-ui, sans-serif;
+    --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { 
+    font-family: var(--font); 
+    background: var(--bg); 
+    color: var(--text); 
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: 72px;
+  }
+  
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 10px; }
+
+  /* ===== NAVBAR ===== */
+  .navbar {
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 32px;
+    height: 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--shadow);
+  }
+  .logo { 
+    font-size: 22px; 
+    font-weight: 700; 
+    color: var(--primary); 
+    display: flex; 
+    align-items: center; 
+    gap: 8px; 
+    cursor: pointer;
+    letter-spacing: -0.5px;
+  }
+  .logo span { 
+    background: linear-gradient(135deg, var(--gold), #b8975a);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .logo-icon { font-size: 26px; -webkit-text-fill-color: initial; }
+  .nav-links { display: flex; gap: 8px; align-items: center; }
+  .nav-btn { 
+    padding: 8px 20px; 
+    border: 1px solid var(--border); 
+    background: transparent; 
+    border-radius: 50px; 
+    cursor: pointer; 
+    font-size: 14px; 
+    font-weight: 500;
+    color: var(--text); 
+    transition: var(--transition);
+  }
+  .nav-btn:hover { background: var(--bg); transform: translateY(-1px); }
+  .nav-btn.primary { 
+    background: var(--primary);
+    color: white; 
+    border-color: var(--primary);
+  }
+  .nav-btn.primary:hover { background: var(--primary-dark); }
+  .nav-user { 
+    display: flex; 
+    align-items: center; 
+    gap: 10px; 
+    cursor: pointer; 
+    padding: 4px 14px 4px 4px; 
+    border-radius: 50px; 
+    transition: var(--transition);
+  }
+  .nav-user:hover { background: var(--bg); }
+  .avatar { 
+    width: 36px; 
+    height: 36px; 
+    border-radius: 50%; 
+    background: var(--primary-light);
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    font-size: 14px; 
+    font-weight: 600; 
+    color: var(--primary);
+    border: 2px solid var(--gold);
+  }
+  .nav-name { font-size: 14px; font-weight: 500; color: var(--text); }
+
+  /* ===== BOTTOM NAV ===== */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(12px);
+    display: none;
+    padding: 6px 0 10px;
+    border-top: 1px solid var(--border);
+    z-index: 100;
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.06);
+  }
+  .bottom-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    font-size: 10px;
+    color: var(--text-muted);
+    cursor: pointer;
+    flex: 1;
+    padding: 4px 0;
+    transition: var(--transition);
+    border: none;
+    background: transparent;
+    font-family: var(--font);
+  }
+  .bottom-nav-item.active { color: var(--primary); }
+  .bottom-nav-item .icon { font-size: 22px; }
+  .bottom-nav-item .label { font-size: 10px; font-weight: 500; }
+
+  @media (max-width: 768px) {
+    .bottom-nav { display: flex; }
+    body { padding-bottom: 68px; }
+  }
+
+  /* ===== PAGES ===== */
+  .page { display: none; animation: fadeInUp 0.5s ease; }
+  .page.active { display: block; }
+  @keyframes fadeInUp { 
+    from { opacity:0; transform:translateY(20px); } 
+    to { opacity:1; transform:translateY(0); } 
+  }
+
+  /* ===== HERO MODERN ===== */
+  .hero-modern {
+    position: relative;
+    min-height: 560px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: var(--primary-dark);
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+  .hero-bg video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.5;
+  }
+  .hero-bg .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(15,42,68,0.85) 0%, rgba(26,60,94,0.6) 100%);
+  }
+  .hero-content-modern {
+    position: relative;
+    z-index: 1;
+    max-width: 1100px;
+    width: 100%;
+    padding: 48px 32px;
+    text-align: center;
+    color: white;
+  }
+  .hero-content-modern h1 {
+    font-size: 44px;
+    font-weight: 800;
+    margin-bottom: 8px;
+    letter-spacing: -1px;
+  }
+  .hero-content-modern h1 span {
+    background: linear-gradient(135deg, var(--gold), #f5d76e);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-content-modern p {
+    font-size: 17px;
+    opacity: 0.8;
+    margin-bottom: 32px;
+    font-weight: 300;
+  }
+
+  /* Search Card Modern */
+  .search-card-modern {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(24px);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: var(--radius);
+    padding: 20px 24px 24px;
+    box-shadow: var(--shadow-xl);
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .search-tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .search-tab {
+    padding: 6px 16px;
+    border-radius: 50px;
+    border: none;
+    background: transparent;
+    color: rgba(255,255,255,0.5);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: var(--transition);
+  }
+  .search-tab.active {
+    background: rgba(255,255,255,0.12);
+    color: white;
+  }
+  .search-tab:hover { color: white; }
+  .search-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr auto;
+    gap: 12px;
+    align-items: end;
+  }
+  .search-group {
+    text-align: left;
+  }
+  .search-group label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+  }
+  .search-group input,
+  .search-group .guest-selector {
+    width: 100%;
+    padding: 10px 14px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    color: white;
+    outline: none;
+    transition: var(--transition);
+    cursor: pointer;
+  }
+  .search-group input::placeholder { color: rgba(255,255,255,0.4); }
+  .search-group input:focus { 
+    border-color: var(--gold); 
+    background: rgba(255,255,255,0.14);
+  }
+  .search-group input[type="date"] { color-scheme: dark; }
+  .guest-selector {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .guest-selector .dropdown-arrow { font-size: 10px; opacity: 0.5; }
+  .search-btn-modern {
+    background: linear-gradient(135deg, var(--gold), #b8975a);
+    color: var(--primary-dark);
+    border: none;
+    padding: 12px 32px;
+    border-radius: var(--radius-sm);
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: var(--transition);
+    white-space: nowrap;
+    height: 44px;
+    box-shadow: 0 4px 24px rgba(201,169,110,0.35);
+  }
+  .search-btn-modern:hover { 
+    transform: translateY(-2px);
+    box-shadow: 0 8px 36px rgba(201,169,110,0.5);
+  }
+
+  /* Destinasi Populer */
+  .popular-destinations {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 20px;
+  }
+  .dest-label {
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    font-weight: 500;
+  }
+  .dest-tag {
+    padding: 6px 16px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 50px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.8);
+    cursor: pointer;
+    transition: var(--transition);
+  }
+  .dest-tag:hover {
+    background: rgba(255,255,255,0.15);
+    transform: translateY(-2px);
+  }
+
+  /* ===== SECTION ===== */
+  .section { padding: 48px 32px; max-width: 1200px; margin: 0 auto; }
+  .section-header { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: flex-end;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .section-title { 
+    font-size: 28px; 
+    font-weight: 700; 
+    color: var(--primary);
+    letter-spacing: -0.5px;
+  }
+  .section-title span { 
+    background: linear-gradient(135deg, var(--gold), #b8975a);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .section-sub { 
+    color: var(--text-muted); 
+    font-size: 15px; 
+    margin-top: 4px;
+  }
+  .section-link { 
+    color: var(--primary); 
+    font-weight: 500; 
+    cursor: pointer;
+    font-size: 14px;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .section-link:hover { color: var(--gold); }
+
+  .promo-banner {
+    background: linear-gradient(120deg, var(--gold-light), #fdf5e6);
+    border: 1px solid rgba(201,169,110,0.2);
+    border-radius: var(--radius);
+    padding: 20px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+    gap: 12px;
+    box-shadow: var(--shadow);
+  }
+  .promo-banner .promo-text h3 { 
+    font-size: 17px; 
+    font-weight: 600; 
+    color: var(--primary-dark);
+  }
+  .promo-banner .promo-text p { 
+    font-size: 14px; 
+    color: var(--text-muted);
+  }
+  .promo-code { 
+    background: linear-gradient(135deg, var(--gold), #b8975a);
+    color: var(--primary-dark); 
+    padding: 8px 24px; 
+    border-radius: 50px; 
+    font-weight: 700; 
+    font-size: 15px;
+    letter-spacing: 0.5px;
+    box-shadow: 0 4px 16px rgba(201,169,110,0.3);
+  }
+
+  /* ===== HOTEL CARDS ===== */
+  .hotel-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px; }
+  .hotel-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: var(--transition);
+  }
+  .hotel-card:hover { 
+    transform: translateY(-8px) scale(1.01); 
+    box-shadow: var(--shadow-lg);
+    border-color: var(--gold);
+  }
+  .hotel-img {
+    height: 200px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    background-color: var(--primary-light);
+  }
+  .hotel-img-1 { background-image: url('https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600&h=400&fit=crop'); }
+  .hotel-img-2 { background-image: url('https://images.unsplash.com/photo-1540541338287-41700207dee6?w=600&h=400&fit=crop'); }
+  .hotel-img-3 { background-image: url('https://images.unsplash.com/photo-1582719508461-905c673771fd?w=600&h=400&fit=crop'); }
+  .hotel-img-4 { background-image: url('https://images.unsplash.com/photo-1584132967334-10e028bd69f7?w=600&h=400&fit=crop'); }
+  .hotel-img-5 { background-image: url('https://images.unsplash.com/photo-1564501049412-61c2a3083791?w=600&h=400&fit=crop'); }
+  .hotel-img-6 { background-image: url('https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?w=600&h=400&fit=crop'); }
+  
+  .hotel-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: linear-gradient(135deg, var(--gold), #b8975a);
+    color: var(--primary-dark);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 14px;
+    border-radius: 50px;
+    box-shadow: 0 4px 12px rgba(201,169,110,0.3);
+  }
+  .hotel-rating-badge {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    background: rgba(0,0,0,0.7);
+    backdrop-filter: blur(4px);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .hotel-info { padding: 18px 20px; }
+  .hotel-name { font-size: 17px; font-weight: 600; margin-bottom: 4px; color: var(--primary); }
+  .hotel-loc { font-size: 13px; color: var(--text-muted); margin-bottom: 6px; display: flex; align-items: center; gap: 4px; }
+  .stars { color: var(--gold); font-size: 13px; letter-spacing: 0.5px; }
+  .hotel-price { 
+    font-size: 19px; 
+    font-weight: 700; 
+    color: var(--primary-dark); 
+    margin-top: 8px;
+  }
+  .hotel-price span { font-size: 13px; font-weight: 400; color: var(--text-muted); }
+
+  /* ===== FILTER RANGE SLIDER ===== */
+  .price-range-modern {
+    padding: 4px 0;
+  }
+  .price-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+  .price-slider {
+    position: relative;
+    height: 6px;
+    background: var(--border);
+    border-radius: 10px;
+  }
+  .price-slider-input {
+    -webkit-appearance: none;
+    appearance: none;
+    position: absolute;
+    width: 100%;
+    height: 6px;
+    background: transparent;
+    outline: none;
+    pointer-events: none;
+  }
+  .price-slider-input::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--primary);
+    cursor: pointer;
+    pointer-events: auto;
+    border: 2px solid white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+  .price-slider-input::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--primary);
+    cursor: pointer;
+    pointer-events: auto;
+    border: 2px solid white;
+  }
+  .price-slider-track {
+    position: absolute;
+    height: 6px;
+    background: var(--gold);
+    border-radius: 10px;
+  }
+
+  /* ===== RESULTS ===== */
+  .results-layout { display: grid; grid-template-columns: 280px 1fr; gap: 24px; padding: 24px 32px; max-width: 1200px; margin: 0 auto; }
+  .filter-panel { 
+    background: var(--white); 
+    border-radius: var(--radius); 
+    border: 1px solid var(--border); 
+    padding: 20px; 
+    height: fit-content; 
+    position: sticky; 
+    top: 88px;
+    box-shadow: var(--shadow);
+  }
+  .filter-title { 
+    font-size: 16px; 
+    font-weight: 600; 
+    margin-bottom: 16px;
+    color: var(--primary);
+  }
+  .filter-group { margin-bottom: 18px; border-bottom: 1px solid var(--border); padding-bottom: 16px; }
+  .filter-group:last-child { border-bottom: none; padding-bottom: 0; margin-bottom: 0; }
+  .filter-group-title { 
+    font-size: 12px; 
+    font-weight: 600; 
+    color: var(--text-muted); 
+    text-transform: uppercase; 
+    letter-spacing: 0.5px; 
+    margin-bottom: 10px; 
+  }
+  .filter-check { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; font-size: 14px; cursor: pointer; color: var(--text); }
+  .filter-check input { 
+    width: 16px; 
+    height: 16px; 
+    accent-color: var(--gold); 
+    cursor: pointer;
+  }
+  .apply-filter { 
+    width: 100%; 
+    background: var(--primary);
+    color: white; 
+    border: none; 
+    padding: 10px; 
+    border-radius: var(--radius-sm); 
+    font-size: 14px; 
+    font-weight: 600; 
+    cursor: pointer; 
+    margin-top: 12px;
+    transition: var(--transition);
+  }
+  .apply-filter:hover { background: var(--primary-dark); }
+
+  .results-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px; }
+  .results-count { font-size: 14px; color: var(--text-muted); }
+  .sort-select { 
+    padding: 8px 14px; 
+    border: 1px solid var(--border); 
+    border-radius: var(--radius-sm); 
+    font-size: 14px; 
+    outline: none;
+    background: var(--white);
+    cursor: pointer;
+  }
+  .sort-select:focus { border-color: var(--gold); }
+
+  .result-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    display: grid;
+    grid-template-columns: 200px 1fr auto;
+    gap: 0;
+    margin-bottom: 16px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: var(--transition);
+    box-shadow: var(--shadow);
+  }
+  .result-card:hover { 
+    box-shadow: var(--shadow-md);
+    border-color: var(--gold);
+    transform: translateY(-2px);
+  }
+  .result-img { 
+    background-size: cover;
+    background-position: center;
+    min-height: 160px;
+  }
+  .result-img-1 { background-image: url('https://images.unsplash.com/photo-1566073771259-6a8506099945?w=400&h=300&fit=crop'); }
+  .result-img-2 { background-image: url('https://images.unsplash.com/photo-1540541338287-41700207dee6?w=400&h=300&fit=crop'); }
+  .result-img-3 { background-image: url('https://images.unsplash.com/photo-1582719508461-905c673771fd?w=400&h=300&fit=crop'); }
+  .result-img-4 { background-image: url('https://images.unsplash.com/photo-1584132967334-10e028bd69f7?w=400&h=300&fit=crop'); }
+  .result-img-5 { background-image: url('https://images.unsplash.com/photo-1564501049412-61c2a3083791?w=400&h=300&fit=crop'); }
+  .result-img-6 { background-image: url('https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?w=400&h=300&fit=crop'); }
+  .result-info { padding: 16px 20px; }
+  .result-name { font-size: 17px; font-weight: 600; margin-bottom: 4px; color: var(--primary); }
+  .result-loc { font-size: 13px; color: var(--text-muted); margin-bottom: 6px; }
+  .result-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+  .tag { 
+    font-size: 11px; 
+    background: var(--bg); 
+    border: 1px solid var(--border); 
+    padding: 3px 10px; 
+    border-radius: 50px; 
+    color: var(--text-muted);
+  }
+  .result-rating { display: flex; align-items: center; gap: 8px; }
+  .rating-badge { 
+    background: var(--primary);
+    color: white; 
+    padding: 3px 10px; 
+    border-radius: var(--radius-sm); 
+    font-size: 13px; 
+    font-weight: 600;
+  }
+  .result-price-col { 
+    padding: 16px 20px; 
+    display: flex; 
+    flex-direction: column; 
+    align-items: flex-end; 
+    justify-content: space-between; 
+    border-left: 1px solid var(--border); 
+    min-width: 150px; 
+  }
+  .result-price { font-size: 22px; font-weight: 700; color: var(--primary-dark); }
+  .result-per-night { font-size: 12px; color: var(--text-muted); }
+  .select-btn { 
+    background: var(--primary);
+    color: white; 
+    border: none; 
+    padding: 8px 20px; 
+    border-radius: var(--radius-sm); 
+    font-size: 13px; 
+    font-weight: 600; 
+    cursor: pointer; 
+    width: 100%;
+    transition: var(--transition);
+  }
+  .select-btn:hover { background: var(--primary-dark); }
+
+  /* ===== HOTEL DETAIL ===== */
+  .hotel-detail-hero { 
+    height: 400px; 
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    background-color: var(--primary-light);
+  }
+  .hotel-detail-hero .back-btn { 
+    position: absolute; 
+    top: 20px; 
+    left: 24px; 
+    background: rgba(255,255,255,0.9);
+    backdrop-filter: blur(8px);
+    color: var(--text); 
+    border: 1px solid var(--border); 
+    padding: 8px 18px; 
+    border-radius: 50px; 
+    cursor: pointer; 
+    font-size: 13px; 
+    font-weight: 500;
+    transition: var(--transition);
+  }
+  .hotel-detail-hero .back-btn:hover { background: white; transform: translateY(-2px); }
+
+  /* Gallery Hotel */
+  .hotel-gallery {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 8px;
+    margin-bottom: 24px;
+    border-radius: var(--radius);
+    overflow: hidden;
+    max-height: 400px;
+  }
+  .gallery-main {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  .gallery-main img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    min-height: 300px;
+    transition: var(--transition);
+  }
+  .gallery-main:hover img { transform: scale(1.03); }
+  .gallery-thumbnails {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .gallery-thumbnails img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    min-height: 100px;
+    cursor: pointer;
+    transition: var(--transition);
+    border-radius: 4px;
+  }
+  .gallery-thumbnails img:hover { opacity: 0.8; transform: scale(1.02); }
+  .gallery-more {
+    position: relative;
+    background: var(--primary);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    font-weight: 700;
+    border-radius: 4px;
+    cursor: pointer;
+    min-height: 100px;
+    transition: var(--transition);
+  }
+  .gallery-more:hover { background: var(--primary-dark); }
+
+  .detail-layout { display: grid; grid-template-columns: 1fr 360px; gap: 32px; padding: 28px 32px; max-width: 1200px; margin: 0 auto; }
+  .detail-name { font-size: 28px; font-weight: 700; margin-bottom: 4px; color: var(--primary); }
+  .detail-loc { font-size: 15px; color: var(--text-muted); margin-bottom: 10px; }
+  .detail-rating-row { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; flex-wrap: wrap; }
+
+  .tabs { 
+    display: flex; 
+    gap: 0; 
+    border-bottom: 2px solid var(--border); 
+    margin-bottom: 24px; 
+    overflow-x: auto;
+  }
+  .tab-btn { 
+    padding: 12px 20px; 
+    font-size: 14px; 
+    font-weight: 500; 
+    cursor: pointer; 
+    border: none; 
+    background: none; 
+    color: var(--text-muted); 
+    border-bottom: 3px solid transparent; 
+    margin-bottom: -2px; 
+    transition: var(--transition);
+    white-space: nowrap;
+  }
+  .tab-btn:hover { color: var(--text); }
+  .tab-btn.active { color: var(--primary); border-bottom-color: var(--gold); }
+  .tab-content { display: none; animation: fadeInUp 0.3s ease; }
+  .tab-content.active { display: block; }
+
+  .facility-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
+  .facility-item { 
+    display: flex; 
+    align-items: center; 
+    gap: 8px; 
+    font-size: 14px; 
+    padding: 10px 14px; 
+    background: var(--bg); 
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border);
+  }
+  .facility-icon { font-size: 18px; }
+
+  .room-card { 
+    border: 1px solid var(--border); 
+    border-radius: var(--radius); 
+    overflow: hidden; 
+    margin-bottom: 14px;
+    background: var(--white);
+    transition: var(--transition);
+  }
+  .room-card:hover { box-shadow: var(--shadow-md); border-color: var(--gold); }
+  .room-img { 
+    height: 160px; 
+    background-size: cover;
+    background-position: center;
+    background-color: var(--primary-light);
+  }
+  .room-info { 
+    padding: 16px 20px; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .room-name { font-size: 16px; font-weight: 600; margin-bottom: 2px; color: var(--primary); }
+  .room-features { font-size: 13px; color: var(--text-muted); }
+  .room-price-col { text-align: right; }
+  .room-price { font-size: 20px; font-weight: 700; color: var(--primary-dark); }
+  .pick-room-btn { 
+    background: linear-gradient(135deg, var(--gold), #b8975a);
+    color: var(--primary-dark); 
+    border: none; 
+    padding: 8px 20px; 
+    border-radius: var(--radius-sm); 
+    font-size: 13px; 
+    font-weight: 600; 
+    cursor: pointer; 
+    margin-top: 6px;
+    transition: var(--transition);
+  }
+  .pick-room-btn:hover { transform: translateY(-2px); box-shadow: 0 4px 16px rgba(201,169,110,0.3); }
+
+  .booking-summary-card { 
+    background: var(--white); 
+    border: 1px solid var(--border); 
+    border-radius: var(--radius); 
+    padding: 24px; 
+    position: sticky; 
+    top: 88px;
+    box-shadow: var(--shadow);
+  }
+  .booking-summary-card h3 { 
+    font-size: 17px; 
+    font-weight: 600; 
+    margin-bottom: 16px;
+    color: var(--primary);
+  }
+  .summary-row { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 8px; color: var(--text-muted); }
+  .summary-total { 
+    display: flex; 
+    justify-content: space-between; 
+    font-size: 19px; 
+    font-weight: 700; 
+    padding-top: 12px; 
+    border-top: 2px solid var(--gold); 
+    margin-top: 4px;
+    color: var(--primary);
+  }
+  .book-now-btn { 
+    width: 100%; 
+    background: var(--primary);
+    color: white; 
+    border: none; 
+    padding: 14px; 
+    border-radius: var(--radius-sm); 
+    font-size: 15px; 
+    font-weight: 600; 
+    cursor: pointer; 
+    margin-top: 16px;
+    transition: var(--transition);
+  }
+  .book-now-btn:hover { background: var(--primary-dark); transform: translateY(-2px); }
+
+  .review-item { border-bottom: 1px solid var(--border); padding: 14px 0; }
+  .review-item:last-child { border-bottom: none; }
+  .review-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+  .reviewer { display: flex; align-items: center; gap: 10px; }
+  .reviewer-avatar { 
+    width: 36px; 
+    height: 36px; 
+    border-radius: 50%; 
+    background: var(--primary-light);
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    font-size: 13px; 
+    font-weight: 600; 
+    color: var(--primary);
+  }
+  .reviewer-name { font-size: 14px; font-weight: 500; }
+  .reviewer-date { font-size: 12px; color: var(--text-muted); }
+  .review-text { font-size: 14px; color: var(--text-muted); line-height: 1.6; }
+
+  /* ===== BOOKING STEPS ===== */
+  .steps-bar { 
+    background: var(--white); 
+    border-bottom: 1px solid var(--border); 
+    padding: 16px 32px;
+  }
+  .steps { display: flex; align-items: center; max-width: 700px; margin: 0 auto; }
+  .step { display: flex; align-items: center; gap: 8px; flex: 1; }
+  .step-num { 
+    width: 30px; 
+    height: 30px; 
+    border-radius: 50%; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    font-size: 13px; 
+    font-weight: 600; 
+    border: 2px solid var(--border); 
+    color: var(--text-muted); 
+    flex-shrink: 0;
+    transition: var(--transition);
+  }
+  .step.active .step-num { 
+    background: var(--primary);
+    border-color: var(--primary); 
+    color: white; 
+  }
+  .step.done .step-num { 
+    background: var(--primary-light); 
+    border-color: var(--primary); 
+    color: var(--primary); 
+  }
+  .step-label { font-size: 13px; font-weight: 500; color: var(--text-muted); }
+  .step.active .step-label { color: var(--primary); }
+  .step-line { flex: 1; height: 2px; background: var(--border); margin: 0 8px; }
+  .step-line.done { background: var(--primary); }
+
+  .booking-layout { display: grid; grid-template-columns: 1fr 360px; gap: 28px; padding: 28px 32px; max-width: 1100px; margin: 0 auto; }
+  .form-card { 
+    background: var(--white); 
+    border-radius: var(--radius); 
+    border: 1px solid var(--border); 
+    padding: 24px; 
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+  }
+  .form-card h3 { 
+    font-size: 17px; 
+    font-weight: 600; 
+    margin-bottom: 16px; 
+    padding-bottom: 12px; 
+    border-bottom: 1px solid var(--border);
+    color: var(--primary);
+  }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-field { display: flex; flex-direction: column; gap: 4px; }
+  .form-field.full { grid-column: 1 / -1; }
+  .form-field label { font-size: 13px; font-weight: 500; color: var(--text-muted); }
+  .form-field input, .form-field select, .form-field textarea {
+    padding: 10px 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+    transition: var(--transition);
+    background: var(--bg);
+  }
+  .form-field input:focus, .form-field select:focus, .form-field textarea:focus { 
+    border-color: var(--gold); 
+    background: var(--white);
+    box-shadow: 0 0 0 4px rgba(201,169,110,0.08);
+  }
+  .continue-btn { 
+    width: 100%; 
+    background: var(--primary);
+    color: white; 
+    border: none; 
+    padding: 14px; 
+    border-radius: var(--radius-sm); 
+    font-size: 15px; 
+    font-weight: 600; 
+    cursor: pointer;
+    transition: var(--transition);
+  }
+  .continue-btn:hover { background: var(--primary-dark); transform: translateY(-2px); }
+
+  /* ===== PAYMENT ===== */
+  .payment-layout { display: grid; grid-template-columns: 1fr 360px; gap: 28px; padding: 28px 32px; max-width: 1100px; margin: 0 auto; }
+  .payment-method { 
+    border: 2px solid var(--border); 
+    border-radius: var(--radius); 
+    padding: 14px 18px; 
+    margin-bottom: 10px; 
+    cursor: pointer; 
+    transition: var(--transition); 
+    display: flex; 
+    align-items: center; 
+    gap: 14px;
+  }
+  .payment-method:hover { border-color: var(--gold); }
+  .payment-method.selected { 
+    border-color: var(--gold); 
+    background: var(--gold-light);
+    box-shadow: 0 0 0 4px rgba(201,169,110,0.08);
+  }
+  .payment-method .method-icon { font-size: 24px; width: 40px; }
+  .payment-method .method-name { font-size: 14px; font-weight: 600; }
+  .payment-method .method-sub { font-size: 12px; color: var(--text-muted); }
+  .timer-box { 
+    background: var(--gold-light); 
+    border: 1px solid rgba(201,169,110,0.2); 
+    border-radius: var(--radius); 
+    padding: 16px; 
+    text-align: center; 
+    margin-bottom: 16px;
+  }
+  .timer-label { font-size: 13px; color: var(--primary-dark); font-weight: 500; }
+  .timer-count { font-size: 32px; font-weight: 700; color: var(--primary-dark); font-variant-numeric: tabular-nums; }
+  .pay-btn { 
+    width: 100%; 
+    background: var(--primary);
+    color: white; 
+    border: none; 
+    padding: 14px; 
+    border-radius: var(--radius-sm); 
+    font-size: 15px; 
+    font-weight: 600; 
+    cursor: pointer;
+    transition: var(--transition);
+  }
+  .pay-btn:hover { background: var(--primary-dark); transform: translateY(-2px); }
+
+  /* ===== CONFIRMATION ===== */
+  .confirm-wrap { max-width: 600px; margin: 48px auto; padding: 0 24px; }
+  .confirm-card { 
+    background: var(--white); 
+    border-radius: var(--radius); 
+    border: 1px solid var(--border); 
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+  }
+  .confirm-header { 
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    padding: 32px; 
+    text-align: center; 
+    color: white;
+  }
+  .confirm-icon { font-size: 48px; margin-bottom: 8px; }
+  .confirm-header h2 { font-size: 22px; font-weight: 700; }
+  .confirm-header p { opacity: 0.8; font-size: 14px; }
+  .confirm-body { padding: 24px; }
+  .confirm-row { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    padding: 10px 0; 
+    border-bottom: 1px solid var(--border); 
+    font-size: 14px;
+  }
+  .confirm-row:last-child { border-bottom: none; }
+  .confirm-label { color: var(--text-muted); }
+  .confirm-value { font-weight: 500; }
+  .confirm-code { 
+    background: var(--primary-light);
+    border-radius: var(--radius-sm); 
+    padding: 16px; 
+    text-align: center; 
+    margin: 12px 0 16px;
+    border: 1px solid rgba(201,169,110,0.2);
+  }
+  .confirm-code-label { 
+    font-size: 12px; 
+    color: var(--primary); 
+    font-weight: 600; 
+    text-transform: uppercase; 
+    letter-spacing: 1px; 
+  }
+  .confirm-code-val { 
+    font-size: 26px; 
+    font-weight: 700; 
+    color: var(--primary); 
+    letter-spacing: 2px; 
+  }
+  .confirm-actions { 
+    display: flex; 
+    gap: 10px; 
+    padding: 16px 24px; 
+    background: var(--bg);
+    border-top: 1px solid var(--border);
+    flex-wrap: wrap;
+  }
+  .confirm-action-btn { 
+    flex: 1; 
+    padding: 10px; 
+    border-radius: var(--radius-sm); 
+    font-size: 13px; 
+    font-weight: 500; 
+    cursor: pointer; 
+    text-align: center;
+    transition: var(--transition);
+    min-width: 120px;
+  }
+  .confirm-action-btn.outline { 
+    background: white; 
+    border: 1px solid var(--border); 
+    color: var(--text); 
+  }
+  .confirm-action-btn.outline:hover { background: var(--bg); }
+  .confirm-action-btn.filled { 
+    background: var(--primary);
+    border: none; 
+    color: white;
+  }
+  .confirm-action-btn.filled:hover { background: var(--primary-dark); transform: translateY(-2px); }
+
+  /* ===== DASHBOARD ===== */
+  .dashboard-layout { display: grid; grid-template-columns: 240px 1fr; min-height: calc(100vh - 72px); }
+  .sidebar { 
+    background: var(--white); 
+    border-right: 1px solid var(--border); 
+    padding: 20px 0;
+  }
+  .sidebar-user { 
+    padding: 0 20px 20px; 
+    border-bottom: 1px solid var(--border);
+  }
+  .sidebar-avatar { 
+    width: 48px; 
+    height: 48px; 
+    border-radius: 50%; 
+    background: var(--primary-light);
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    font-size: 18px; 
+    font-weight: 600; 
+    color: var(--primary);
+    margin-bottom: 8px;
+    border: 2px solid var(--gold);
+  }
+  .sidebar-username { font-size: 15px; font-weight: 600; color: var(--primary); }
+  .sidebar-email { font-size: 13px; color: var(--text-muted); }
+  .sidebar-menu { padding: 12px 0; }
+  .sidebar-item { 
+    display: flex; 
+    align-items: center; 
+    gap: 10px; 
+    padding: 10px 20px; 
+    font-size: 14px; 
+    cursor: pointer; 
+    transition: var(--transition); 
+    color: var(--text-muted); 
+    border-left: 3px solid transparent;
+  }
+  .sidebar-item:hover { background: var(--bg); color: var(--text); }
+  .sidebar-item.active { 
+    background: var(--primary-light); 
+    color: var(--primary); 
+    font-weight: 500; 
+    border-left-color: var(--gold);
+  }
+  .sidebar-item .icon { font-size: 18px; }
+  .dashboard-main { padding: 28px; background: var(--bg); }
+  .dash-title { font-size: 22px; font-weight: 700; margin-bottom: 24px; color: var(--primary); }
+  .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 28px; }
+  .stat-card { 
+    background: var(--white); 
+    border-radius: var(--radius); 
+    border: 1px solid var(--border); 
+    padding: 16px 20px;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+  }
+  .stat-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+  .stat-label { font-size: 13px; color: var(--text-muted); margin-bottom: 4px; }
+  .stat-value { font-size: 24px; font-weight: 700; color: var(--primary); }
+  .stat-sub { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+
+  .booking-table { 
+    background: var(--white); 
+    border-radius: var(--radius); 
+    border: 1px solid var(--border); 
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .table-header { 
+    padding: 14px 20px; 
+    border-bottom: 1px solid var(--border); 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .table-header h3 { font-size: 15px; font-weight: 600; color: var(--primary); }
+  table { width: 100%; border-collapse: collapse; }
+  th { 
+    text-align: left; 
+    padding: 12px 16px; 
+    font-size: 12px; 
+    font-weight: 600; 
+    color: var(--text-muted); 
+    text-transform: uppercase; 
+    letter-spacing: 0.5px; 
+    background: var(--bg); 
+    border-bottom: 1px solid var(--border);
+  }
+  td { padding: 12px 16px; font-size: 14px; border-bottom: 1px solid var(--border); }
+  tr:last-child td { border-bottom: none; }
+  .status-badge { 
+    display: inline-block; 
+    padding: 3px 12px; 
+    border-radius: 50px; 
+    font-size: 12px; 
+    font-weight: 500; 
+  }
+  .status-confirmed { background: var(--primary-light); color: var(--primary); }
+  .status-pending { background: #fef9e7; color: #b7950b; }
+  .status-cancelled { background: #fdedec; color: #a93226; }
+  .status-done { background: #e8f0fe; color: #1a5276; }
+
+  /* ===== AUTH ===== */
+  .auth-wrap { min-height: calc(100vh - 72px); display: flex; align-items: center; justify-content: center; padding: 32px; background: var(--bg); }
+  .auth-card { 
+    background: var(--white); 
+    border-radius: var(--radius); 
+    border: 1px solid var(--border); 
+    padding: 40px; 
+    width: 100%; 
+    max-width: 400px; 
+    box-shadow: var(--shadow-lg);
+  }
+  .auth-logo { 
+    text-align: center; 
+    font-size: 24px; 
+    font-weight: 700; 
+    color: var(--primary);
+    margin-bottom: 4px;
+  }
+  .auth-logo span { 
+    background: linear-gradient(135deg, var(--gold), #b8975a);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .auth-sub { text-align: center; color: var(--text-muted); font-size: 14px; margin-bottom: 24px; }
+  .auth-title { font-size: 20px; font-weight: 600; text-align: center; margin-bottom: 20px; color: var(--primary); }
+  .auth-field { margin-bottom: 16px; }
+  .auth-field label { display: block; font-size: 13px; font-weight: 500; color: var(--text-muted); margin-bottom: 4px; }
+  .auth-field input { 
+    width: 100%; 
+    padding: 10px 14px; 
+    border: 1px solid var(--border); 
+    border-radius: var(--radius-sm); 
+    font-size: 14px; 
+    outline: none; 
+    transition: var(--transition);
+    background: var(--bg);
+  }
+  .auth-field input:focus { border-color: var(--gold); background: var(--white); box-shadow: 0 0 0 4px rgba(201,169,110,0.08); }
+  .auth-btn { 
+    width: 100%; 
+    background: var(--primary);
+    color: white; 
+    border: none; 
+    padding: 12px; 
+    border-radius: var(--radius-sm); 
+    font-size: 15px; 
+    font-weight: 600; 
+    cursor: pointer; 
+    margin-top: 4px;
+    transition: var(--transition);
+  }
+  .auth-btn:hover { background: var(--primary-dark); transform: translateY(-2px); }
+  .auth-switch { text-align: center; font-size: 14px; margin-top: 16px; color: var(--text-muted); }
+  .auth-link { color: var(--primary); font-weight: 500; cursor: pointer; }
+  .auth-link:hover { color: var(--gold); }
+  .auth-divider { display: flex; align-items: center; gap: 16px; margin: 20px 0; }
+  .auth-divider-line { flex: 1; height: 1px; background: var(--border); }
+  .auth-divider-text { font-size: 12px; color: var(--text-muted); }
+  
+  .otp-box { text-align: center; padding: 16px 0; }
+  .otp-inputs { display: flex; gap: 10px; justify-content: center; margin: 12px 0; }
+  .otp-input { 
+    width: 44px; 
+    height: 52px; 
+    border: 2px solid var(--border); 
+    border-radius: var(--radius-sm); 
+    font-size: 22px; 
+    font-weight: 600; 
+    text-align: center; 
+    outline: none; 
+    transition: var(--transition);
+    background: var(--bg);
+  }
+  .otp-input:focus { border-color: var(--gold); background: var(--white); box-shadow: 0 0 0 4px rgba(201,169,110,0.08); }
+
+  /* ===== ADMIN ===== */
+  .admin-layout { display: grid; grid-template-columns: 240px 1fr; min-height: calc(100vh - 72px); }
+  .admin-sidebar { 
+    background: var(--primary-dark);
+    padding: 20px 0;
+  }
+  .admin-sidebar-logo { 
+    padding: 0 20px 20px; 
+    border-bottom: 1px solid rgba(255,255,255,0.06); 
+    color: white; 
+    font-size: 16px; 
+    font-weight: 600;
+  }
+  .admin-sidebar-logo span { color: var(--gold); }
+  .admin-sidebar-item { 
+    display: flex; 
+    align-items: center; 
+    gap: 10px; 
+    padding: 10px 20px; 
+    font-size: 14px; 
+    cursor: pointer; 
+    color: rgba(255,255,255,0.5); 
+    border-left: 3px solid transparent; 
+    transition: var(--transition);
+  }
+  .admin-sidebar-item:hover { background: rgba(255,255,255,0.04); color: white; }
+  .admin-sidebar-item.active { 
+    background: rgba(201,169,110,0.12); 
+    color: var(--gold); 
+    border-left-color: var(--gold);
+  }
+  .admin-main { padding: 28px; background: var(--bg); }
+  .admin-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 28px; }
+  .admin-stat { 
+    background: var(--white); 
+    border-radius: var(--radius); 
+    border: 1px solid var(--border); 
+    padding: 16px 20px; 
+    display: flex; 
+    align-items: center; 
+    gap: 14px;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+  }
+  .admin-stat:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+  .admin-stat-icon { 
+    width: 44px; 
+    height: 44px; 
+    border-radius: var(--radius-sm); 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    font-size: 20px; 
+  }
+  .admin-stat-icon.gold { background: var(--gold-light); }
+  .admin-stat-icon.blue { background: #e8f0fe; }
+  .admin-stat-icon.amber { background: #fef9e7; }
+  .admin-stat-icon.accent { background: #fdedec; }
+  .admin-stat-label { font-size: 12px; color: var(--text-muted); }
+  .admin-stat-value { font-size: 20px; font-weight: 700; color: var(--primary); }
+
+  .admin-sub-page { display: none; animation: fadeInUp 0.3s ease; }
+  .admin-sub-page.active { display: block; }
+  .admin-sub-title { font-size: 20px; font-weight: 600; margin-bottom: 20px; color: var(--primary); }
+
+  /* ===== REVIEW ===== */
+  .review-wrap { max-width: 520px; margin: 40px auto; padding: 0 24px; }
+  .review-card { 
+    background: var(--white); 
+    border-radius: var(--radius); 
+    border: 1px solid var(--border); 
+    padding: 32px;
+    box-shadow: var(--shadow-lg);
+  }
+  .star-select { display: flex; gap: 6px; justify-content: center; margin: 16px 0; }
+  .star-btn { 
+    font-size: 34px; 
+    cursor: pointer; 
+    transition: var(--transition); 
+    color: #dce1e6;
+  }
+  .star-btn.active { color: var(--gold); }
+  .star-btn:hover { transform: scale(1.1); }
+  .submit-review-btn { 
+    width: 100%; 
+    background: var(--primary);
+    color: white; 
+    border: none; 
+    padding: 12px; 
+    border-radius: var(--radius-sm); 
+    font-size: 15px; 
+    font-weight: 600; 
+    cursor: pointer;
+    transition: var(--transition);
+  }
+  .submit-review-btn:hover { background: var(--primary-dark); transform: translateY(-2px); }
+
+  /* ===== PAGE HEADER ===== */
+  .page-header { 
+    background: var(--white); 
+    border-bottom: 1px solid var(--border); 
+    padding: 16px 32px; 
+    display: flex; 
+    align-items: center; 
+    gap: 14px;
+  }
+  .back-link { 
+    color: var(--primary); 
+    cursor: pointer; 
+    font-size: 14px; 
+    font-weight: 500; 
+    display: flex; 
+    align-items: center; 
+    gap: 4px;
+    transition: var(--transition);
+  }
+  .back-link:hover { color: var(--gold); }
+  .page-title { font-size: 20px; font-weight: 600; color: var(--primary); }
+
+  /* ===== TOAST ===== */
+  .toast { 
+    position: fixed; 
+    bottom: 90px; 
+    right: 24px; 
+    background: var(--primary-dark); 
+    color: white; 
+    padding: 12px 24px; 
+    border-radius: var(--radius-sm); 
+    font-size: 14px; 
+    font-weight: 500; 
+    z-index: 9999; 
+    box-shadow: var(--shadow-lg); 
+    transform: translateY(80px); 
+    opacity: 0; 
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    border-left: 4px solid var(--gold);
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  /* ===== FLOATING ACTION BUTTON ===== */
+  .fab {
+    position: fixed;
+    bottom: 90px;
+    right: 24px;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), #b8975a);
+    color: var(--primary-dark);
+    border: none;
+    font-size: 24px;
+    box-shadow: 0 4px 24px rgba(201,169,110,0.4);
+    cursor: pointer;
+    transition: var(--transition);
+    z-index: 90;
+    display: none;
+    align-items: center;
+    justify-content: center;
+  }
+  .fab:hover { transform: scale(1.1) rotate(90deg); box-shadow: 0 8px 40px rgba(201,169,110,0.5); }
+  @media (max-width: 768px) {
+    .fab { display: flex; bottom: 80px; }
+  }
+
+  /* ===== SKELETON LOADING ===== */
+  .skeleton {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e8e8e8 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+    border-radius: var(--radius-sm);
+  }
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 1024px) {
+    .detail-layout, .booking-layout, .payment-layout { grid-template-columns: 1fr; }
+    .detail-sidebar .booking-summary-card { position: static; }
+    .search-row { grid-template-columns: 1fr 1fr; }
+    .search-btn-modern { grid-column: span 2; }
+    .hotel-gallery { grid-template-columns: 1fr; max-height: none; }
+    .gallery-thumbnails { grid-template-columns: repeat(4, 1fr); }
+    .gallery-main img { min-height: 200px; }
+  }
+  @media (max-width: 768px) {
+    .search-row { grid-template-columns: 1fr; }
+    .search-btn-modern { grid-column: span 1; }
+    .results-layout { grid-template-columns: 1fr; }
+    .filter-panel { position: static; }
+    .result-card { grid-template-columns: 1fr; }
+    .result-img { min-height: 140px; }
+    .dashboard-layout, .admin-layout { grid-template-columns: 1fr; }
+    .sidebar, .admin-sidebar { display: none; }
+    .stats-grid, .admin-stats { grid-template-columns: repeat(2, 1fr); }
+    .facility-grid { grid-template-columns: 1fr 1fr; }
+    .hero-content-modern h1 { font-size: 28px; }
+    .hero-modern { min-height: 480px; }
+    .hero-content-modern { padding: 32px 16px; }
+    .section { padding: 32px 16px; }
+    .navbar { padding: 0 16px; height: 64px; }
+    .auth-card { padding: 28px 20px; }
+    .form-grid { grid-template-columns: 1fr; }
+    .detail-layout, .booking-layout, .payment-layout { padding: 16px; }
+    .steps { flex-wrap: wrap; gap: 6px; }
+    .step-line { display: none; }
+    .confirm-actions { flex-direction: column; }
+    .admin-stats { grid-template-columns: 1fr 1fr; }
+    .gallery-thumbnails { grid-template-columns: repeat(2, 1fr); }
+    .gallery-thumbnails img { min-height: 80px; }
+    .results-layout { padding: 16px; }
+    .page-header { padding: 12px 16px; }
+    .steps-bar { padding: 12px 16px; }
+  }
+  @media (max-width: 480px) {
+    .stats-grid, .admin-stats { grid-template-columns: 1fr; }
+    .facility-grid { grid-template-columns: 1fr; }
+    .search-card-modern { padding: 16px; }
+    .promo-banner { flex-direction: column; gap: 10px; text-align: center; }
+    .hero-content-modern h1 { font-size: 24px; }
+    .section-title { font-size: 22px; }
+    .popular-destinations .dest-tag { font-size: 12px; padding: 4px 12px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar">
+  <div class="logo" onclick="navigate('home')">
+    <span class="logo-icon">🏨</span> La Viera<span>Hotel</span>
+  </div>
+  <div class="nav-links" id="navLinks">
+    <button class="nav-btn" onclick="navigate('login')">Masuk</button>
+    <button class="nav-btn primary" onclick="navigate('register')">Daftar</button>
+  </div>
+  <div id="navUser" style="display:none">
+    <div class="nav-user" onclick="navigate('dashboard')">
+      <div class="avatar" id="navAvatar">BU</div>
+      <span class="nav-name" id="navName">Budi</span>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== BOTTOM NAV ===== -->
+<div class="bottom-nav" id="bottomNav">
+  <button class="bottom-nav-item active" onclick="navigate('home')">
+    <span class="icon">🏠</span>
+    <span class="label">Beranda</span>
+  </button>
+  <button class="bottom-nav-item" onclick="if(state.user){navigate('dashboard')}else{navigate('login')}">
+    <span class="icon">📋</span>
+    <span class="label">Booking</span>
+  </button>
+  <button class="bottom-nav-item" onclick="navigate('search')">
+    <span class="icon">🔍</span>
+    <span class="label">Cari</span>
+  </button>
+  <button class="bottom-nav-item" onclick="if(state.user){navigate('dashboard')}else{navigate('login')}">
+    <span class="icon">👤</span>
+    <span class="label">Akun</span>
+  </button>
+</div>
+
+<!-- ===== FAB ===== -->
+<button class="fab" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- ===== HOME PAGE ===== -->
+<div id="page-home" class="page active">
+  <div class="hero-modern">
+    <div class="hero-bg">
+      <video autoplay muted loop playsinline>
+        <source src="https://cdn.coverr.co/videos/coverr-hotel-pool-3980/1080p.mp4" type="video/mp4">
+      </video>
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="hero-content-modern">
+      <h1>Temukan Penginapan <span>Impian</span> Anda</h1>
+      <p>Dari hotel mewah hingga villa eksklusif, semua ada di sini</p>
+      
+      <div class="search-card-modern">
+        <div class="search-tabs">
+          <button class="search-tab active">🏨 Hotel</button>
+          <button class="search-tab">🏠 Villa</button>
+          <button class="search-tab">✈️ Tiket</button>
+        </div>
+        <div class="search-row">
+          <div class="search-group">
+            <label>📍 Lokasi</label>
+            <input type="text" id="searchLokasi" placeholder="Kota, Destinasi, atau Hotel" value="Bali">
+          </div>
+          <div class="search-group">
+            <label>📅 Check-in</label>
+            <input type="date" id="searchCheckin" value="2025-08-01">
+          </div>
+          <div class="search-group">
+            <label>📅 Check-out</label>
+            <input type="date" id="searchCheckout" value="2025-08-04">
+          </div>
+          <div class="search-group">
+            <label>👤 Tamu</label>
+            <div class="guest-selector" onclick="showGuestPicker()">
+              <span id="guestDisplay">2 Tamu</span>
+              <span class="dropdown-arrow">▼</span>
+            </div>
+          </div>
+          <button class="search-btn-modern" onclick="doSearch()">🔍 Cari</button>
+        </div>
+      </div>
+
+      <div class="popular-destinations">
+        <span class="dest-label">Destinasi Populer:</span>
+        <span class="dest-tag" onclick="setLocation('Bali')">🌴 Bali</span>
+        <span class="dest-tag" onclick="setLocation('Jakarta')">🏙️ Jakarta</span>
+        <span class="dest-tag" onclick="setLocation('Ubud')">🌿 Ubud</span>
+        <span class="dest-tag" onclick="setLocation('Lombok')">🌅 Lombok</span>
+        <span class="dest-tag" onclick="setLocation('Bandung')">🏔️ Bandung</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="promo-banner">
+      <div class="promo-text">
+        <h3>✨ Promo Akhir Tahun – Hemat hingga 30%!</h3>
+        <p>Berlaku untuk pemesanan 1–31 Agustus 2025. Gunakan kode promo di bawah.</p>
+      </div>
+      <div class="promo-code">LAVIERA30</div>
+    </div>
+
+    <div class="section-header">
+      <div>
+        <div class="section-title">Hotel <span>Rekomendasi</span></div>
+        <div class="section-sub">Pilihan terbaik untuk perjalanan Anda</div>
+      </div>
+      <span class="section-link" onclick="doSearch()">Lihat Semua →</span>
+    </div>
+    <div class="hotel-grid" id="hotelGrid"></div>
+  </div>
+</div>
+
+<!-- ===== SEARCH RESULTS ===== -->
+<div id="page-search" class="page">
+  <div class="page-header">
+    <span class="back-link" onclick="navigate('home')">← Kembali</span>
+    <div class="page-title" id="searchTitle">Hotel di Bali</div>
+  </div>
+  <div class="results-layout">
+    <div class="filter-panel">
+      <div class="filter-title">🎯 Filter Pencarian</div>
+      
+      <div class="filter-group">
+        <div class="filter-group-title">💰 Kisaran Harga</div>
+        <div class="price-range-modern">
+          <div class="price-labels">
+            <span id="minPriceLabel">Rp 200.000</span>
+            <span id="maxPriceLabel">Rp 2.000.000</span>
+          </div>
+          <div class="price-slider">
+            <div class="price-slider-track" id="priceTrack" style="left:4%;right:60%;"></div>
+            <input type="range" min="100000" max="5000000" step="50000" value="200000" class="price-slider-input" id="minSlider" oninput="updatePriceRange()">
+            <input type="range" min="100000" max="5000000" step="50000" value="2000000" class="price-slider-input" id="maxSlider" oninput="updatePriceRange()">
+          </div>
+        </div>
+      </div>
+      
+      <div class="filter-group">
+        <div class="filter-group-title">⭐ Bintang</div>
+        <label class="filter-check"><input type="checkbox" class="star-filter" value="5" checked> 5 Bintang</label>
+        <label class="filter-check"><input type="checkbox" class="star-filter" value="4" checked> 4 Bintang</label>
+        <label class="filter-check"><input type="checkbox" class="star-filter" value="3"> 3 Bintang</label>
+        <label class="filter-check"><input type="checkbox" class="star-filter" value="2"> 2 Bintang</label>
+      </div>
+      
+      <div class="filter-group">
+        <div class="filter-group-title">🏷️ Fasilitas</div>
+        <label class="filter-check"><input type="checkbox" class="facility-filter" value="Kolam Renang" checked> 🏊 Kolam Renang</label>
+        <label class="filter-check"><input type="checkbox" class="facility-filter" value="WiFi Gratis" checked> 📶 WiFi Gratis</label>
+        <label class="filter-check"><input type="checkbox" class="facility-filter" value="Parkir"> 🅿️ Parkir Gratis</label>
+        <label class="filter-check"><input type="checkbox" class="facility-filter" value="Sarapan"> 🍳 Sarapan</label>
+        <label class="filter-check"><input type="checkbox" class="facility-filter" value="Gym"> 💪 Gym</label>
+        <label class="filter-check"><input type="checkbox" class="facility-filter" value="Spa"> 💆 Spa</label>
+      </div>
+      <button class="apply-filter" onclick="applyFilters()">Terapkan Filter</button>
+    </div>
+    <div>
+      <div class="results-header">
+        <div class="results-count" id="resultsCount">Menampilkan 6 hotel</div>
+        <select class="sort-select" id="sortSelect" onchange="applyFilters()">
+          <option value="price">Termurah</option>
+          <option value="rating">Rating Terbaik</option>
+          <option value="popular">Terpopuler</option>
+        </select>
+      </div>
+      <div id="resultList"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== HOTEL DETAIL ===== -->
+<div id="page-detail" class="page">
+  <div class="hotel-detail-hero" id="detailHero">
+    <button class="back-btn" onclick="navigate('search')">← Kembali</button>
+  </div>
+  <div class="detail-layout">
+    <div class="detail-main">
+      <div id="detailInfo"></div>
+      
+      <!-- Gallery -->
+      <div class="hotel-gallery" id="hotelGallery">
+        <div class="gallery-main" onclick="openGallery()">
+          <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&h=500&fit=crop" alt="Hotel Main" id="galleryMain">
+        </div>
+        <div class="gallery-thumbnails">
+          <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?w=300&h=200&fit=crop" alt="Thumb 1" onclick="changeGalleryImage(this)">
+          <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=300&h=200&fit=crop" alt="Thumb 2" onclick="changeGalleryImage(this)">
+          <img src="https://images.unsplash.com/photo-1584132967334-10e028bd69f7?w=300&h=200&fit=crop" alt="Thumb 3" onclick="changeGalleryImage(this)">
+          <img src="https://images.unsplash.com/photo-1564501049412-61c2a3083791?w=300&h=200&fit=crop" alt="Thumb 4" onclick="changeGalleryImage(this)">
+          <div class="gallery-more" onclick="openGallery()">+12</div>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab(this,'tab-info')">Info Hotel</button>
+        <button class="tab-btn" onclick="switchTab(this,'tab-rooms')">Pilihan Kamar</button>
+        <button class="tab-btn" onclick="switchTab(this,'tab-reviews')">Ulasan</button>
+      </div>
+      <div id="tab-info" class="tab-content active">
+        <div class="facility-grid" id="facilityGrid"></div>
+        <div id="hotelDescription" style="color:var(--text-muted);line-height:1.7;font-size:14px;"></div>
+      </div>
+      <div id="tab-rooms" class="tab-content">
+        <div id="roomList"></div>
+      </div>
+      <div id="tab-reviews" class="tab-content">
+        <div id="reviewList"></div>
+      </div>
+    </div>
+    <div class="detail-sidebar">
+      <div class="booking-summary-card">
+        <h3>📋 Ringkasan Pemesanan</h3>
+        <div id="detailSummary"></div>
+        <button class="book-now-btn" onclick="goToBooking()">Pesan Sekarang</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== BOOKING ===== -->
+<div id="page-booking" class="page">
+  <div class="steps-bar">
+    <div class="steps">
+      <div class="step done"><div class="step-num">✓</div><div class="step-label">Hotel</div></div>
+      <div class="step-line done"></div>
+      <div class="step active"><div class="step-num">2</div><div class="step-label">Data Tamu</div></div>
+      <div class="step-line"></div>
+      <div class="step"><div class="step-num">3</div><div class="step-label">Pembayaran</div></div>
+      <div class="step-line"></div>
+      <div class="step"><div class="step-num">4</div><div class="step-label">Konfirmasi</div></div>
+    </div>
+  </div>
+  <div class="booking-layout">
+    <div>
+      <div class="form-card">
+        <h3>📋 Detail Pemesanan</h3>
+        <div style="background:var(--bg);border-radius:var(--radius-sm);padding:14px;font-size:14px;" id="bookingHotelInfo"></div>
+      </div>
+      <div class="form-card">
+        <h3>👤 Data Tamu Utama</h3>
+        <div class="form-grid">
+          <div class="form-field">
+            <label>Nama Depan</label>
+            <input type="text" id="guestFirst" placeholder="Budi">
+          </div>
+          <div class="form-field">
+            <label>Nama Belakang</label>
+            <input type="text" id="guestLast" placeholder="Santoso">
+          </div>
+          <div class="form-field">
+            <label>Email</label>
+            <input type="email" id="guestEmail" placeholder="budi@email.com">
+          </div>
+          <div class="form-field">
+            <label>No. HP</label>
+            <input type="tel" id="guestPhone" placeholder="08123456789">
+          </div>
+          <div class="form-field full">
+            <label>Jumlah Tamu</label>
+            <select id="guestCount">
+              <option>1 Orang</option>
+              <option selected>2 Orang</option>
+              <option>3 Orang</option>
+              <option>4 Orang</option>
+            </select>
+          </div>
+          <div class="form-field full">
+            <label>Permintaan Khusus (opsional)</label>
+            <textarea rows="3" id="guestRequest" placeholder="Contoh: kamar di lantai atas, tambahan bantal..."></textarea>
+          </div>
+        </div>
+      </div>
+      <button class="continue-btn" onclick="goToPayment()">Lanjut ke Pembayaran →</button>
+    </div>
+    <div>
+      <div class="booking-summary-card">
+        <h3>Ringkasan Harga</h3>
+        <div id="bookingSummary"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== PAYMENT ===== -->
+<div id="page-payment" class="page">
+  <div class="steps-bar">
+    <div class="steps">
+      <div class="step done"><div class="step-num">✓</div><div class="step-label">Hotel</div></div>
+      <div class="step-line done"></div>
+      <div class="step done"><div class="step-num">✓</div><div class="step-label">Data Tamu</div></div>
+      <div class="step-line done"></div>
+      <div class="step active"><div class="step-num">3</div><div class="step-label">Pembayaran</div></div>
+      <div class="step-line"></div>
+      <div class="step"><div class="step-num">4</div><div class="step-label">Konfirmasi</div></div>
+    </div>
+  </div>
+  <div class="payment-layout">
+    <div>
+      <div class="form-card">
+        <h3>💳 Pilih Metode Pembayaran</h3>
+        <div class="payment-method selected" onclick="selectPayment(this,'transfer')">
+          <div class="method-icon">🏦</div>
+          <div><div class="method-name">Transfer Bank</div><div class="method-sub">BCA, Mandiri, BNI, BRI</div></div>
+        </div>
+        <div class="payment-method" onclick="selectPayment(this,'ewallet')">
+          <div class="method-icon">📱</div>
+          <div><div class="method-name">E-Wallet</div><div class="method-sub">GoPay, OVO, Dana, ShopeePay</div></div>
+        </div>
+        <div class="payment-method" onclick="selectPayment(this,'cc')">
+          <div class="method-icon">💳</div>
+          <div><div class="method-name">Kartu Kredit / Debit</div><div class="method-sub">Visa, Mastercard, JCB</div></div>
+        </div>
+      </div>
+      <div class="form-card" id="paymentDetail">
+        <h3>🏦 Instruksi Transfer Bank</h3>
+        <div style="background:var(--primary-light);border-radius:var(--radius-sm);padding:14px;margin-bottom:10px;">
+          <div style="font-size:12px;color:var(--primary);font-weight:600;text-transform:uppercase;letter-spacing:0.5px;">No. Rekening Tujuan</div>
+          <div style="font-size:22px;font-weight:700;color:var(--primary-dark);letter-spacing:2px;margin-top:4px;">0123 4567 8901</div>
+          <div style="font-size:13px;color:var(--text-muted);">a/n PT La Viera Hotel Indonesia · Bank BCA</div>
+        </div>
+        <div style="font-size:13px;color:var(--text-muted);line-height:1.7;">
+          1. Transfer sesuai nominal total ke rekening di atas<br>
+          2. Simpan bukti transfer Anda<br>
+          3. Konfirmasi akan dikirim ke email dalam 1×24 jam
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="timer-box">
+        <div class="timer-label">⏱️ Batas Waktu Pembayaran</div>
+        <div class="timer-count" id="timerCount">14:59</div>
+        <div style="font-size:12px;color:var(--text-muted);">Pesanan akan otomatis dibatalkan</div>
+      </div>
+      <div class="booking-summary-card">
+        <h3>Total Pembayaran</h3>
+        <div id="paymentSummary"></div>
+        <button class="pay-btn" onclick="goToConfirmation()">✅ Bayar Sekarang</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== CONFIRMATION ===== -->
+<div id="page-confirmation" class="page">
+  <div class="confirm-wrap">
+    <div class="confirm-card">
+      <div class="confirm-header">
+        <div class="confirm-icon">✅</div>
+        <h2>Pemesanan Berhasil!</h2>
+        <p>Detail booking telah dikirim ke email Anda.</p>
+      </div>
+      <div class="confirm-body">
+        <div class="confirm-code">
+          <div class="confirm-code-label">Kode Reservasi</div>
+          <div class="confirm-code-val" id="confirmCode">LVH-290847</div>
+        </div>
+        <div id="confirmDetails"></div>
+      </div>
+      <div class="confirm-actions">
+        <button class="confirm-action-btn outline" onclick="downloadInvoicePDF()">📥 Unduh Invoice</button>
+        <button class="confirm-action-btn outline" onclick="navigate('dashboard')">📋 Lihat Booking</button>
+        <button class="confirm-action-btn filled" onclick="navigate('home')">🏠 Kembali ke Home</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== DASHBOARD ===== -->
+<div id="page-dashboard" class="page">
+  <div class="dashboard-layout">
+    <div class="sidebar">
+      <div class="sidebar-user">
+        <div class="sidebar-avatar" id="sidebarAvatar">BU</div>
+        <div class="sidebar-username" id="sidebarName">Nolita Abdilasari</div>
+        <div class="sidebar-email">nolita@email.com</div>
+      </div>
+      <div class="sidebar-menu">
+        <div class="sidebar-item active" onclick="switchDashTab('overview',this)"><span class="icon">📊</span> Ringkasan</div>
+        <div class="sidebar-item" onclick="switchDashTab('bookings',this)"><span class="icon">📋</span> Riwayat Booking</div>
+        <div class="sidebar-item" onclick="switchDashTab('favorites',this)"><span class="icon">❤️</span> Favorit Hotel</div>
+        <div class="sidebar-item" onclick="switchDashTab('profile',this)"><span class="icon">👤</span> Pengaturan Akun</div>
+        <div class="sidebar-item" onclick="doLogout()" style="margin-top:16px;color:#a93226;"><span class="icon">🚪</span> Keluar</div>
+      </div>
+    </div>
+    <div class="dashboard-main">
+      <div id="dash-overview" class="dash-tab">
+        <div class="dash-title">Selamat Datang, <span id="dashUserName">Nolita</span>! 👋</div>
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-label">Total Booking</div><div class="stat-value">5</div><div class="stat-sub">Sepanjang waktu</div></div>
+          <div class="stat-card"><div class="stat-label">Booking Aktif</div><div class="stat-value">2</div><div class="stat-sub">Dalam waktu dekat</div></div>
+          <div class="stat-card"><div class="stat-label">Hotel Favorit</div><div class="stat-value">3</div><div class="stat-sub">Disimpan</div></div>
+          <div class="stat-card"><div class="stat-label">Poin Reward</div><div class="stat-value">2.450</div><div class="stat-sub">Dapat ditukarkan</div></div>
+        </div>
+        <div class="booking-table">
+          <div class="table-header"><h3>Booking Terbaru</h3><button class="nav-btn" onclick="switchDashTab('bookings',null)">Lihat Semua</button></div>
+          <table>
+            <thead><tr><th>Hotel</th><th>Tanggal</th><th>Tamu</th><th>Total</th><th>Status</th></tr></thead>
+            <tbody id="recentBookings"></tbody>
+          </table>
+        </div>
+      </div>
+      <div id="dash-bookings" class="dash-tab" style="display:none">
+        <div class="dash-title">Riwayat Booking</div>
+        <div class="booking-table">
+          <table>
+            <thead><tr><th>Kode</th><th>Hotel</th><th>Check-in</th><th>Check-out</th><th>Total</th><th>Status</th><th>Aksi</th></tr></thead>
+            <tbody id="allBookings"></tbody>
+          </table>
+        </div>
+      </div>
+      <div id="dash-favorites" class="dash-tab" style="display:none">
+        <div class="dash-title">Hotel Favorit</div>
+        <div class="hotel-grid" id="favHotels"></div>
+      </div>
+      <div id="dash-profile" class="dash-tab" style="display:none">
+        <div class="dash-title">Pengaturan Akun</div>
+        <div class="form-card" style="max-width:520px;">
+          <h3>Informasi Pribadi</h3>
+          <div class="form-grid">
+            <div class="form-field"><label>Nama Depan</label><input type="text" id="profileFirst" value="Nolita"></div>
+            <div class="form-field"><label>Nama Belakang</label><input type="text" id="profileLast" value="Abdilasari"></div>
+            <div class="form-field full"><label>Email</label><input type="email" id="profileEmail" value="nolita@email.com"></div>
+            <div class="form-field full"><label>No. HP</label><input type="tel" id="profilePhone" value="081234567890"></div>
+          </div>
+          <button class="nav-btn primary" style="margin-top:16px;" onclick="saveProfile()">💾 Simpan Perubahan</button>
+        </div>
+        <div class="form-card" style="max-width:520px;margin-top:16px;">
+          <h3>Ubah Password</h3>
+          <div class="form-field" style="margin-bottom:12px;"><label>Password Lama</label><input type="password" id="oldPass" placeholder="••••••••"></div>
+          <div class="form-field" style="margin-bottom:12px;"><label>Password Baru</label><input type="password" id="newPass" placeholder="••••••••"></div>
+          <div class="form-field" style="margin-bottom:16px;"><label>Konfirmasi Password</label><input type="password" id="confirmPass" placeholder="••••••••"></div>
+          <button class="nav-btn primary" onclick="changePassword()">🔑 Ubah Password</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== LOGIN ===== -->
+<div id="page-login" class="page">
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <div class="auth-logo">🏨 La Viera <span>Hotel</span></div>
+      <div class="auth-sub">Masuk untuk melanjutkan pemesanan</div>
+      <div class="auth-title">Selamat datang kembali</div>
+      <div class="auth-field">
+        <label>Email</label>
+        <input type="email" id="loginEmail" placeholder="user@email.com">
+      </div>
+      <div class="auth-field">
+        <label>Password</label>
+        <input type="password" id="loginPassword" placeholder="••••••••">
+      </div>
+      <button class="auth-btn" onclick="doLogin()">Masuk</button>
+      <div class="auth-divider"><div class="auth-divider-line"></div><div class="auth-divider-text">atau</div><div class="auth-divider-line"></div></div>
+      <button class="nav-btn" style="width:100%;padding:10px;font-size:14px;background:var(--bg);" onclick="showToast('Login Google sedang dikembangkan')">🌐 Masuk dengan Google</button>
+      <div class="auth-switch">Belum punya akun? <span class="auth-link" onclick="navigate('register')">Daftar sekarang</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== REGISTER ===== -->
+<div id="page-register" class="page">
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <div class="auth-logo">🏨 La Viera <span>Hotel</span></div>
+      <div class="auth-sub">Bergabung untuk pengalaman menginap terbaik</div>
+      <div class="auth-title">Buat Akun Baru</div>
+      <div class="form-grid">
+        <div class="form-field"><label>Nama Depan</label><input type="text" id="regFirst" placeholder="Nolita"></div>
+        <div class="form-field"><label>Nama Belakang</label><input type="text" id="regLast" placeholder="Abdilasari"></div>
+      </div>
+      <div class="auth-field" style="margin-top:10px;">
+        <label>Email</label>
+        <input type="email" id="regEmail" placeholder="nolita@email.com">
+      </div>
+      <div class="auth-field">
+        <label>No. HP</label>
+        <input type="tel" id="regPhone" placeholder="081234567890">
+      </div>
+      <div class="auth-field">
+        <label>Password</label>
+        <input type="password" id="regPassword" placeholder="Min. 8 karakter">
+      </div>
+      <button class="auth-btn" onclick="doRegister()">Daftar</button>
+      <div class="auth-switch">Sudah punya akun? <span class="auth-link" onclick="navigate('login')">Masuk</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== OTP ===== -->
+<div id="page-otp" class="page">
+  <div class="auth-wrap">
+    <div class="auth-card">
+      <div style="font-size:40px;text-align:center;margin-bottom:8px;">📧</div>
+      <div class="auth-title">Verifikasi Email</div>
+      <div class="auth-sub">Kode OTP telah dikirim ke <strong id="otpEmail">nolita@email.com</strong></div>
+      <div class="otp-box">
+        <div class="otp-inputs">
+          <input type="text" class="otp-input" maxlength="1" onkeyup="otpMove(this,1)">
+          <input type="text" class="otp-input" maxlength="1" onkeyup="otpMove(this,2)">
+          <input type="text" class="otp-input" maxlength="1" onkeyup="otpMove(this,3)">
+          <input type="text" class="otp-input" maxlength="1" onkeyup="otpMove(this,4)">
+          <input type="text" class="otp-input" maxlength="1" onkeyup="otpMove(this,5)">
+          <input type="text" class="otp-input" maxlength="1" onkeyup="otpMove(this,6)">
+        </div>
+        <div style="font-size:13px;color:var(--text-muted);">Tidak menerima kode? <span class="auth-link" onclick="showToast('Kode OTP telah dikirim ulang')">Kirim ulang</span></div>
+      </div>
+      <button class="auth-btn" onclick="doVerifyOtp()">Verifikasi</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== REVIEW ===== -->
+<div id="page-review" class="page">
+  <div class="review-wrap">
+    <div class="page-header" style="background:transparent;border:none;padding:0;margin-bottom:16px;">
+      <span class="back-link" onclick="navigate('dashboard')">← Kembali ke Dashboard</span>
+    </div>
+    <div class="review-card">
+      <div style="text-align:center;">
+        <div style="font-size:36px;margin-bottom:8px;">⭐</div>
+        <div style="font-size:20px;font-weight:600;margin-bottom:4px;color:var(--primary);">Tulis Ulasan</div>
+        <div style="font-size:14px;color:var(--text-muted);">Bagikan pengalaman menginap Anda</div>
+      </div>
+      <div style="background:var(--bg);border-radius:var(--radius-sm);padding:14px;margin:16px 0;font-size:14px;border:1px solid var(--border);">
+        <strong>🏨 La Viera Hotel Bali</strong><br>
+        <span style="color:var(--text-muted);">Check-out: 4 Agustus 2025 · Kamar Deluxe</span>
+      </div>
+      <div style="text-align:center;margin-bottom:8px;font-size:14px;font-weight:500;color:var(--text-muted);">Rating Keseluruhan</div>
+      <div class="star-select" id="starSelect">
+        <span class="star-btn" onclick="selectStar(1)">★</span>
+        <span class="star-btn" onclick="selectStar(2)">★</span>
+        <span class="star-btn" onclick="selectStar(3)">★</span>
+        <span class="star-btn active" onclick="selectStar(4)">★</span>
+        <span class="star-btn active" onclick="selectStar(5)">★</span>
+      </div>
+      <div style="text-align:center;font-size:14px;color:var(--text-muted);margin-bottom:16px;" id="ratingLabel">Sangat Baik</div>
+      <div class="auth-field">
+        <label>Judul Ulasan</label>
+        <input type="text" id="reviewTitle" placeholder="Contoh: Pengalaman luar biasa!">
+      </div>
+      <div class="auth-field">
+        <label>Komentar</label>
+        <textarea rows="5" id="reviewComment" style="width:100%;padding:10px 14px;border:1px solid var(--border);border-radius:var(--radius-sm);font-size:14px;font-family:inherit;outline:none;resize:vertical;background:var(--bg);" placeholder="Ceritakan pengalaman menginap Anda..."></textarea>
+      </div>
+      <button class="submit-review-btn" onclick="submitReview()">Kirim Ulasan</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== ADMIN ===== -->
+<div id="page-admin" class="page">
+  <div class="admin-layout">
+    <div class="admin-sidebar">
+      <div class="admin-sidebar-logo">🏨 La Viera <span>Admin</span></div>
+      <div style="padding:8px 0;">
+        <div class="admin-sidebar-item active" onclick="showAdminSection('dashboard',this)">📊 Dashboard</div>
+        <div class="admin-sidebar-item" onclick="showAdminSection('hotels',this)">🏨 Kelola Hotel</div>
+        <div class="admin-sidebar-item" onclick="showAdminSection('rooms',this)">🛏️ Kelola Kamar</div>
+        <div class="admin-sidebar-item" onclick="showAdminSection('bookings',this)">📋 Kelola Booking</div>
+        <div class="admin-sidebar-item" onclick="showAdminSection('reports',this)">💰 Transaksi & Laporan</div>
+        <div class="admin-sidebar-item" style="margin-top:16px;color:rgba(255,255,255,0.3);" onclick="navigate('home')">🚪 Keluar Admin</div>
+      </div>
+    </div>
+    <div class="admin-main">
+      <!-- Dashboard -->
+      <div id="admin-dashboard" class="admin-sub-page active">
+        <div class="dash-title">Dashboard Admin</div>
+        <div class="admin-stats">
+          <div class="admin-stat"><div class="admin-stat-icon gold">🏨</div><div><div class="admin-stat-label">Total Hotel</div><div class="admin-stat-value">48</div></div></div>
+          <div class="admin-stat"><div class="admin-stat-icon blue">📋</div><div><div class="admin-stat-label">Booking Masuk</div><div class="admin-stat-value">1.247</div></div></div>
+          <div class="admin-stat"><div class="admin-stat-icon amber">💰</div><div><div class="admin-stat-label">Pendapatan</div><div class="admin-stat-value">Rp 4,8M</div></div></div>
+          <div class="admin-stat"><div class="admin-stat-icon accent">⭐</div><div><div class="admin-stat-label">Rata-rata Review</div><div class="admin-stat-value">4.6</div></div></div>
+        </div>
+        <div class="booking-table">
+          <div class="table-header"><h3>Booking Terbaru</h3>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="nav-btn primary" onclick="exportReportPDF()">📥 Export PDF</button>
+              <button class="nav-btn" onclick="exportReportCSV()">📊 Export CSV</button>
+            </div>
+          </div>
+          <table>
+            <thead><tr><th>Kode</th><th>Tamu</th><th>Hotel</th><th>Check-in</th><th>Total</th><th>Status</th><th>Aksi</th></tr></thead>
+            <tbody id="adminBookings"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Kelola Hotel -->
+      <div id="admin-hotels" class="admin-sub-page">
+        <div class="admin-sub-title">🏨 Kelola Hotel</div>
+        <div class="form-card">
+          <h3>Tambah Hotel Baru</h3>
+          <div class="form-grid">
+            <div class="form-field"><label>Nama Hotel</label><input type="text" id="adminHotelName" placeholder="La Viera Hotel ..."></div>
+            <div class="form-field"><label>Lokasi</label><input type="text" id="adminHotelLoc" placeholder="Kota, Daerah"></div>
+            <div class="form-field"><label>⭐ Bintang</label><select id="adminHotelStars"><option>5</option><option>4</option><option>3</option><option>2</option></select></div>
+            <div class="form-field"><label>Harga/malam</label><input type="number" id="adminHotelPrice" placeholder="750000"></div>
+            <div class="form-field full"><label>Deskripsi</label><textarea rows="3" id="adminHotelDesc" placeholder="Deskripsi hotel..."></textarea></div>
+          </div>
+          <button class="auth-btn" style="margin-top:12px;" onclick="addHotel()">➕ Tambah Hotel</button>
+        </div>
+        <div class="booking-table" style="margin-top:16px;">
+          <div class="table-header"><h3>Daftar Hotel</h3></div>
+          <table>
+            <thead><tr><th>Nama</th><th>Lokasi</th><th>⭐</th><th>Harga</th><th>Aksi</th></tr></thead>
+            <tbody id="adminHotelList"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Kelola Kamar -->
+      <div id="admin-rooms" class="admin-sub-page">
+        <div class="admin-sub-title">🛏️ Kelola Kamar</div>
+        <div class="form-card">
+          <h3>Tambah Kamar Baru</h3>
+          <div class="form-grid">
+            <div class="form-field"><label>Nama Kamar</label><input type="text" id="adminRoomName" placeholder="Deluxe Suite"></div>
+            <div class="form-field"><label>Hotel</label><select id="adminRoomHotel"><option>La Viera Hotel Bali</option><option>La Viera Hotel Jakarta</option><option>La Viera Hotel Ubud</option></select></div>
+            <div class="form-field"><label>Deskripsi</label><input type="text" id="adminRoomDesc" placeholder="1 King Bed · 40m²"></div>
+            <div class="form-field"><label>Harga/malam</label><input type="number" id="adminRoomPrice" placeholder="1850000"></div>
+          </div>
+          <button class="auth-btn" style="margin-top:12px;" onclick="addRoom()">➕ Tambah Kamar</button>
+        </div>
+        <div class="booking-table" style="margin-top:16px;">
+          <div class="table-header"><h3>Daftar Kamar</h3></div>
+          <table>
+            <thead><tr><th>Hotel</th><th>Nama Kamar</th><th>Deskripsi</th><th>Harga</th><th>Aksi</th></tr></thead>
+            <tbody id="adminRoomList"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Kelola Booking -->
+      <div id="admin-bookings" class="admin-sub-page">
+        <div class="admin-sub-title">📋 Kelola Booking</div>
+        <div class="booking-table">
+          <div class="table-header"><h3>Semua Booking</h3>
+            <button class="nav-btn primary" onclick="exportReportPDF()">📥 Export PDF</button>
+          </div>
+          <table>
+            <thead><tr><th>Kode</th><th>Tamu</th><th>Hotel</th><th>Check-in</th><th>Check-out</th><th>Total</th><th>Status</th><th>Aksi</th></tr></thead>
+            <tbody id="adminAllBookings"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Transaksi & Laporan -->
+      <div id="admin-reports" class="admin-sub-page">
+        <div class="admin-sub-title">💰 Transaksi & Laporan</div>
+        <div class="admin-stats">
+          <div class="admin-stat"><div class="admin-stat-icon gold">💰</div><div><div class="admin-stat-label">Total Pendapatan</div><div class="admin-stat-value">Rp 4.8M</div></div></div>
+          <div class="admin-stat"><div class="admin-stat-icon blue">📊</div><div><div class="admin-stat-label">Transaksi Bulan Ini</div><div class="admin-stat-value">342</div></div></div>
+          <div class="admin-stat"><div class="admin-stat-icon amber">📈</div><div><div class="admin-stat-label">Pertumbuhan</div><div class="admin-stat-value">+12.5%</div></div></div>
+          <div class="admin-stat"><div class="admin-stat-icon accent">🏆</div><div><div class="admin-stat-label">Hotel Terlaris</div><div class="admin-stat-value">Bali</div></div></div>
+        </div>
+        <div style="background:var(--white);border-radius:var(--radius);border:1px solid var(--border);padding:24px;text-align:center;color:var(--text-muted);">
+          <div style="font-size:40px;margin-bottom:8px;">📊</div>
+          <p>Laporan keuangan lengkap dapat diunduh di sini</p>
+          <div style="display:flex;gap:12px;justify-content:center;margin-top:12px;flex-wrap:wrap;">
+            <button class="auth-btn" style="max-width:200px;" onclick="exportReportPDF()">📥 Unduh Laporan (PDF)</button>
+            <button class="auth-btn" style="max-width:200px;background:var(--gold);color:var(--primary-dark);" onclick="exportReportCSV()">📊 Unduh Laporan (CSV)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== TOAST ===== -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ============================================================
+// DATA
+// ============================================================
+const hotelsData = [
+  { 
+    id:1, name:'La Viera Hotel Bali', loc:'Nusa Dua, Bali', stars:5, price:1850000, rating:4.9, badge:'Best Seller', 
+    imgClass:'hotel-img-1', resultImg:'result-img-1',
+    tags:['Kolam Renang','Spa','WiFi','Sarapan','Gym'], 
+    facilities:['🏊 Kolam Renang','📶 WiFi Gratis','🍳 Sarapan','💆 Spa','💪 Gym','🅿️ Parkir','🍽️ Restoran','🎰 Bar','♿ Aksesibilitas','🛎️ Concierge'],
+    description:'Hotel mewah dengan pemandangan laut yang memukau. Dilengkapi dengan fasilitas premium dan pelayanan bintang 5 untuk pengalaman menginap yang tak terlupakan.',
+    gallery:['https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&h=500&fit=crop','https://images.unsplash.com/photo-1582719508461-905c673771fd?w=800&h=500&fit=crop','https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=800&h=500&fit=crop','https://images.unsplash.com/photo-1584132967334-10e028bd69f7?w=800&h=500&fit=crop','https://images.unsplash.com/photo-1564501049412-61c2a3083791?w=800&h=500&fit=crop'],
+    rooms:[
+      {name:'Kamar Deluxe',desc:'1 King Bed · 40m² · Pemandangan Laut',price:1850000, img:'https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=400&h=300&fit=crop'},
+      {name:'Suite Premium',desc:'2 Queen Beds · 65m² · Balkon',price:2800000, img:'https://images.unsplash.com/photo-1582719508461-905c673771fd?w=400&h=300&fit=crop'},
+      {name:'Villa Eksklusif',desc:'3 Kamar · 150m² · Kolam Pribadi',price:5500000, img:'https://images.unsplash.com/photo-1584132967334-10e028bd69f7?w=400&h=300&fit=crop'}
+    ] 
+  },
+  { 
+    id:2, name:'La Viera Hotel Jakarta', loc:'SCBD, Jakarta Selatan', stars:5, price:950000, rating:4.7, badge:'Populer', 
+    imgClass:'hotel-img-2', resultImg:'result-img-2',
+    tags:['Bisnis','WiFi','Restoran','Gym'], 
+    facilities:['📶 WiFi Gratis','🍳 Sarapan','💪 Gym','🅿️ Parkir','🍽️ Restoran','🎰 Bar','💼 Pusat Bisnis','♿ Aksesibilitas'],
+    description:'Hotel bisnis premium di jantung kota Jakarta. Ideal untuk pebisnis dengan fasilitas lengkap dan akses mudah ke pusat perkantoran.',
+    gallery:['https://images.unsplash.com/photo-1540541338287-41700207dee6?w=800&h=500&fit=crop','https://images.unsplash.com/photo-1564501049412-61c2a3083791?w=800&h=500&fit=crop','https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=800&h=500&fit=crop'],
+    rooms:[
+      {name:'Kamar Superior',desc:'1 Queen Bed · 32m²',price:950000, img:'https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=400&h=300&fit=crop'},
+      {name:'Kamar Deluxe',desc:'1 King Bed · 42m² · Pemandangan Kota',price:1250000, img:'https://images.unsplash.com/photo-1582719508461-905c673771fd?w=400&h=300&fit=crop'}
+    ] 
+  },
+  { 
+    id:3, name:'La Viera Hotel Ubud', loc:'Ubud, Bali', stars:5, price:2100000, rating:4.8, badge:'Eco-Friendly', 
+    imgClass:'hotel-img-3', resultImg:'result-img-3',
+    tags:['Alam','Kolam Renang','Spa','WiFi'], 
+    facilities:['🏊 Kolam Renang','📶 WiFi Gratis','🍳 Sarapan','💆 Spa','🌿 Taman','🍽️ Restoran','♿ Aksesibilitas','🛎️ Concierge'],
+    description:'Terletak di tengah keindahan alam Ubud, hotel ini menawarkan ketenangan dan keseimbangan dengan konsep ramah lingkungan.',
+    gallery:['https://images.unsplash.com/photo-1582719508461-905c673771fd?w=800&h=500&fit=crop','https://images.unsplash.com/photo-1584132967334-10e028bd69f7?w=800&h=500&fit=crop','https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=800&h=500&fit=crop'],
+    rooms:[
+      {name:'Villa Hutan',desc:'1 King Bed · 55m² · Pemandangan Hutan',price:2100000, img:'https://images.unsplash.com/photo-1584132967334-10e028bd69f7?w=400&h=300&fit=crop'},
+      {name:'Suite Sawah',desc:'2 Bed · 80m² · Pemandangan Sawah',price:3200000, img:'https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=400&h=300&fit=crop'}
+    ] 
+  },
+  { 
+    id:4, name:'La Viera Hotel Makassar', loc:'Pantai Losari, Makassar', stars:4, price:680000, rating:4.5, badge:'New', 
+    imgClass:'hotel-img-4', resultImg:'result-img-4',
+    tags:['Pemandangan Laut','WiFi','Restoran'], 
+    facilities:['📶 WiFi Gratis','🍳 Sarapan','🅿️ Parkir','🍽️ Restoran','🌅 Pemandangan Laut'],
+    description:'Hotel dengan pemandangan sunset Losari yang indah. Lokasi strategis dekat dengan kuliner khas Makassar.',
+    gallery:['https://images.unsplash.com/photo-1584132967334-10e028bd69f7?w=800&h=500&fit=crop','https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&h=500&fit=crop'],
+    rooms:[
+      {name:'Kamar Standard',desc:'1 Queen Bed · 28m²',price:680000, img:'https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=400&h=300&fit=crop'},
+      {name:'Kamar Superior',desc:'1 King Bed · 36m² · Pemandangan Laut',price:890000, img:'https://images.unsplash.com/photo-1582719508461-905c673771fd?w=400&h=300&fit=crop'}
+    ] 
+  },
+  { 
+    id:5, name:'La Viera Hotel Surabaya', loc:'Genteng, Surabaya', stars:4, price:790000, rating:4.6, badge:'Promo', 
+    imgClass:'hotel-img-5', resultImg:'result-img-5',
+    tags:['Pusat Kota','WiFi','Kolam Renang','Gym'], 
+    facilities:['🏊 Kolam Renang','📶 WiFi Gratis','💪 Gym','🅿️ Parkir','🍽️ Restoran'],
+    description:'Hotel modern di pusat kota Surabaya dengan akses mudah ke berbagai pusat perbelanjaan dan kuliner.',
+    gallery:['https://images.unsplash.com/photo-1564501049412-61c2a3083791?w=800&h=500&fit=crop','https://images.unsplash.com/photo-1540541338287-41700207dee6?w=800&h=500&fit=crop'],
+    rooms:[
+      {name:'Kamar Deluxe',desc:'1 King Bed · 38m²',price:790000, img:'https://images.unsplash.com/photo-1582719508461-905c673771fd?w=400&h=300&fit=crop'},
+      {name:'Suite Junior',desc:'Living Room · 55m²',price:1200000, img:'https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=400&h=300&fit=crop'}
+    ] 
+  },
+  { 
+    id:6, name:'La Viera Hotel Bandung', loc:'Dago, Bandung', stars:4, price:520000, rating:4.4, badge:null, 
+    imgClass:'hotel-img-6', resultImg:'result-img-6',
+    tags:['Pegunungan','WiFi','Kolam Renang'], 
+    facilities:['🏊 Kolam Renang','📶 WiFi Gratis','🍳 Sarapan','🅿️ Parkir','🌸 Taman'],
+    description:'Hotel yang nyaman di kawasan Dago dengan udara sejuk dan pemandangan pegunungan yang menenangkan.',
+    gallery:['https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?w=800&h=500&fit=crop','https://images.unsplash.com/photo-1582719508461-905c673771fd?w=800&h=500&fit=crop'],
+    rooms:[
+      {name:'Kamar Standard',desc:'1 Queen Bed · 26m²',price:520000, img:'https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=400&h=300&fit=crop'},
+      {name:'Kamar Deluxe',desc:'1 King Bed · 34m² · View Gunung',price:720000, img:'https://images.unsplash.com/photo-1582719508461-905c673771fd?w=400&h=300&fit=crop'}
+    ] 
+  }
+];
+
+let hotels = [...hotelsData];
+let roomData = [];
+hotels.forEach(h => {
+  h.rooms.forEach(r => {
+    roomData.push({ hotel: h.name, ...r });
+  });
+});
+
+const reviewsData = [
+  {name:'Rina S.', date:'20 Juli 2025', rating:5, text:'Pelayanan luar biasa! Staf sangat ramah dan kamar sangat bersih. Pemandangan lautnya indah sekali. Pasti akan kembali lagi!'},
+  {name:'Ahmad F.', date:'15 Juli 2025', rating:4, text:'Hotel yang bagus dengan fasilitas lengkap. Kolam renangnya besar dan bersih. Sarapannya juga enak dengan pilihan yang banyak.'},
+  {name:'Dewi P.', date:'10 Juli 2025', rating:5, text:'Sangat puas dengan pelayanannya. Kamarnya luas dan bersih. Lokasi strategis dan mudah dijangkau. Highly recommended!'}
+];
+
+let bookingData = [
+  {code:'LVH-290831', hotel:'La Viera Hotel Bali', checkin:'1 Agu 2025', checkout:'4 Agu 2025', total:'Rp 5.550.000', status:'confirmed'},
+  {code:'LVH-290812', hotel:'La Viera Hotel Jakarta', checkin:'15 Jul 2025', checkout:'17 Jul 2025', total:'Rp 1.900.000', status:'done'},
+  {code:'LVH-290798', hotel:'La Viera Hotel Ubud', checkin:'20 Jun 2025', checkout:'22 Jun 2025', total:'Rp 4.200.000', status:'done'},
+  {code:'LVH-290756', hotel:'La Viera Hotel Bandung', checkin:'10 Mei 2025', checkout:'12 Mei 2025', total:'Rp 1.040.000', status:'cancelled'},
+  {code:'LVH-290744', hotel:'La Viera Hotel Surabaya', checkin:'2 Mei 2025', checkout:'4 Mei 2025', total:'Rp 1.580.000', status:'done'},
+  {code:'LVH-290799', hotel:'La Viera Hotel Makassar', checkin:'25 Jun 2025', checkout:'27 Jun 2025', total:'Rp 1.360.000', status:'pending'}
+];
+
+let state = {
+  user: null,
+  selectedHotel: null,
+  selectedRoom: null,
+  searchQuery: { lokasi:'Bali', checkin:'', checkout:'', tamu:2 },
+  bookings: [...bookingData],
+  reviews: [...reviewsData],
+  guestCount: 2
+};
+
+// ============================================================
+// NAVIGATION
+// ============================================================
+function navigate(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const target = document.getElementById('page-' + page);
+  if (target) target.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  // Update bottom nav
+  document.querySelectorAll('.bottom-nav-item').forEach(item => item.classList.remove('active'));
+  const navMap = { home:0, search:2, dashboard:1, login:3 };
+  if (navMap[page] !== undefined) {
+    const items = document.querySelectorAll('.bottom-nav-item');
+    if (items[navMap[page]]) items[navMap[page]].classList.add('active');
+  }
+
+  if (page === 'home') renderHotelGrid();
+  if (page === 'search') renderSearchResults();
+  if (page === 'dashboard') renderDashboard();
+  if (page === 'admin') renderAdmin();
+}
+
+// ============================================================
+// HOME
+// ============================================================
+function renderHotelGrid() {
+  const grid = document.getElementById('hotelGrid');
+  grid.innerHTML = hotels.map(h => `
+    <div class="hotel-card" onclick="openHotelDetail(${h.id})">
+      <div class="hotel-img ${h.imgClass}">
+        ${h.badge ? `<div class="hotel-badge">${h.badge}</div>` : ''}
+        <div class="hotel-rating-badge">⭐ ${h.rating}</div>
+      </div>
+      <div class="hotel-info">
+        <div class="hotel-name">${h.name}</div>
+        <div class="hotel-loc">📍 ${h.loc}</div>
+        <div class="stars">${'⭐'.repeat(h.stars)} <span style="font-size:12px;color:var(--text-muted);">${h.rating} (${Math.floor(Math.random()*200+50)} ulasan)</span></div>
+        <div class="hotel-price">Rp ${h.price.toLocaleString('id-ID')} <span>/ malam</span></div>
+      </div>
+    </div>`).join('');
+}
+
+function doSearch() {
+  const lokasi = document.getElementById('searchLokasi').value || 'Bali';
+  state.searchQuery.lokasi = lokasi;
+  document.getElementById('searchTitle').textContent = `Hotel di ${lokasi}`;
+  navigate('search');
+}
+
+function setLocation(loc) {
+  document.getElementById('searchLokasi').value = loc;
+  doSearch();
+}
+
+function showGuestPicker() {
+  const current = state.guestCount || 2;
+  const options = ['1 Tamu', '2 Tamu', '3 Tamu', '4 Tamu'];
+  const choice = prompt('Pilih jumlah tamu:\n1. 1 Tamu\n2. 2 Tamu\n3. 3 Tamu\n4. 4 Tamu', current);
+  if (choice) {
+    const idx = parseInt(choice) - 1;
+    if (idx >= 0 && idx < options.length) {
+      state.guestCount = idx + 1;
+      document.getElementById('guestDisplay').textContent = options[idx];
+    }
+  }
+}
+
+// ============================================================
+// SEARCH RESULTS
+// ============================================================
+function renderSearchResults() {
+  const list = document.getElementById('resultList');
+  document.getElementById('resultsCount').textContent = `Menampilkan ${hotels.length} hotel di ${state.searchQuery.lokasi}`;
+  list.innerHTML = hotels.map(h => `
+    <div class="result-card" onclick="openHotelDetail(${h.id})">
+      <div class="result-img ${h.resultImg}"></div>
+      <div class="result-info">
+        <div class="result-name">${h.name}</div>
+        <div class="result-loc">📍 ${h.loc}</div>
+        <div class="result-tags">${h.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+        <div class="result-rating">
+          <span class="rating-badge">⭐ ${h.rating}</span>
+          <span style="font-size:13px;color:var(--text-muted);">Sangat Baik · ${'⭐'.repeat(h.stars)}</span>
+        </div>
+      </div>
+      <div class="result-price-col">
+        <div>
+          <div class="result-price">Rp ${h.price.toLocaleString('id-ID')}</div>
+          <div class="result-per-night">per malam</div>
+        </div>
+        <button class="select-btn" onclick="event.stopPropagation();openHotelDetail(${h.id})">Pilih Kamar</button>
+      </div>
+    </div>`).join('');
+}
+
+function updatePriceRange() {
+  const min = parseInt(document.getElementById('minSlider').value);
+  const max = parseInt(document.getElementById('maxSlider').value);
+  document.getElementById('minPriceLabel').textContent = 'Rp ' + min.toLocaleString('id-ID');
+  document.getElementById('maxPriceLabel').textContent = 'Rp ' + max.toLocaleString('id-ID');
+  
+  const minPercent = ((min - 100000) / (5000000 - 100000)) * 100;
+  const maxPercent = ((max - 100000) / (5000000 - 100000)) * 100;
+  document.getElementById('priceTrack').style.left = minPercent + '%';
+  document.getElementById('priceTrack').style.right = (100 - maxPercent) + '%';
+  
+  document.getElementById('filterMinPrice').value = min;
+  document.getElementById('filterMaxPrice').value = max;
+}
+
+function applyFilters() {
+  const minPrice = parseInt(document.getElementById('filterMinPrice').value) || 0;
+  const maxPrice = parseInt(document.getElementById('filterMaxPrice').value) || 999999999;
+  const selectedStars = Array.from(document.querySelectorAll('.star-filter:checked')).map(el => parseInt(el.value));
+  const selectedFacilities = Array.from(document.querySelectorAll('.facility-filter:checked')).map(el => el.value);
+  const sortBy = document.getElementById('sortSelect').value;
+
+  let filtered = hotels.filter(h => {
+    const priceOk = h.price >= minPrice && h.price <= maxPrice;
+    const starsOk = selectedStars.length === 0 || selectedStars.includes(h.stars);
+    const facilitiesOk = selectedFacilities.length === 0 || selectedFacilities.every(f => h.facilities.some(fac => fac.includes(f)));
+    return priceOk && starsOk && facilitiesOk;
+  });
+
+  if (sortBy === 'price') filtered.sort((a,b) => a.price - b.price);
+  else if (sortBy === 'rating') filtered.sort((a,b) => b.rating - a.rating);
+
+  document.getElementById('resultsCount').textContent = `Menampilkan ${filtered.length} hotel`;
+  const list = document.getElementById('resultList');
+  list.innerHTML = filtered.map(h => `
+    <div class="result-card" onclick="openHotelDetail(${h.id})">
+      <div class="result-img ${h.resultImg}"></div>
+      <div class="result-info">
+        <div class="result-name">${h.name}</div>
+        <div class="result-loc">📍 ${h.loc}</div>
+        <div class="result-tags">${h.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+        <div class="result-rating">
+          <span class="rating-badge">⭐ ${h.rating}</span>
+          <span style="font-size:13px;color:var(--text-muted);">Sangat Baik · ${'⭐'.repeat(h.stars)}</span>
+        </div>
+      </div>
+      <div class="result-price-col">
+        <div>
+          <div class="result-price">Rp ${h.price.toLocaleString('id-ID')}</div>
+          <div class="result-per-night">per malam</div>
+        </div>
+        <button class="select-btn" onclick="event.stopPropagation();openHotelDetail(${h.id})">Pilih Kamar</button>
+      </div>
+    </div>`).join('');
+}
+
+// ============================================================
+// HOTEL DETAIL
+// ============================================================
+function openHotelDetail(id) {
+  const h = hotels.find(x => x.id === id);
+  if (!h) return;
+  state.selectedHotel = h;
+  state.selectedRoom = h.rooms[0];
+  renderDetailPage(h);
+  navigate('detail');
+}
+
+function renderDetailPage(h) {
+  // Hero
+  const heroImg = h.gallery && h.gallery.length > 0 ? h.gallery[0] : h.rooms[0]?.img || 'https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&h=400&fit=crop';
+  document.getElementById('detailHero').style.backgroundImage = `url('${heroImg}')`;
+  document.getElementById('detailHero').innerHTML = `<button class="back-btn" onclick="navigate('search')">← Kembali</button>`;
+  
+  // Gallery
+  const galleryImages = h.gallery || [heroImg, h.rooms[0]?.img, h.rooms[1]?.img, h.rooms[2]?.img].filter(Boolean);
+  const galleryHtml = galleryImages.map((img, i) => {
+    if (i === 0) return `<img src="${img}" alt="Gallery ${i}" onclick="changeGalleryImage(this)">`;
+    return `<img src="${img}" alt="Gallery ${i}" onclick="changeGalleryImage(this)">`;
+  }).join('');
+  document.getElementById('galleryMain').src = galleryImages[0] || heroImg;
+  const thumbs = document.querySelector('.gallery-thumbnails');
+  if (thumbs) {
+    thumbs.innerHTML = galleryImages.slice(0,4).map((img, i) => 
+      `<img src="${img}" alt="Thumb ${i}" onclick="changeGalleryImage(this)">`
+    ).join('');
+    if (galleryImages.length > 4) {
+      thumbs.innerHTML += `<div class="gallery-more" onclick="openGallery()">+${galleryImages.length - 4}</div>`;
+    }
+  }
+  
+  // Info
+  document.getElementById('detailInfo').innerHTML = `
+    <div class="detail-name">${h.name}</div>
+    <div class="detail-loc">📍 ${h.loc}</div>
+    <div class="detail-rating-row">
+      <span class="rating-badge">⭐ ${h.rating}</span>
+      <span style="font-size:14px;color:var(--text-muted);">Sangat Baik · ${state.reviews.length} ulasan</span>
+      <span class="stars">${'⭐'.repeat(h.stars)}</span>
+    </div>
+  `;
+  document.getElementById('facilityGrid').innerHTML = h.facilities.map(f => `<div class="facility-item"><span class="facility-icon">${f.split(' ')[0]}</span>${f.split(' ').slice(1).join(' ')}</div>`).join('');
+  document.getElementById('hotelDescription').innerHTML = h.description || 'Hotel mewah dengan pelayanan terbaik untuk kenyamanan Anda.';
+  
+  document.getElementById('roomList').innerHTML = h.rooms.map((r,i) => `
+    <div class="room-card">
+      <div class="room-img" style="background-image:url('${r.img}')"></div>
+      <div class="room-info">
+        <div><div class="room-name">${r.name}</div><div class="room-features">${r.desc}</div></div>
+        <div class="room-price-col">
+          <div class="room-price">Rp ${r.price.toLocaleString('id-ID')}</div>
+          <div style="font-size:12px;color:var(--text-muted);">/ malam</div>
+          <button class="pick-room-btn" onclick="selectRoom(${i})">Pilih Kamar</button>
+        </div>
+      </div>
+    </div>`).join('');
+  
+  document.getElementById('reviewList').innerHTML = state.reviews.map(r => `
+    <div class="review-item">
+      <div class="review-header">
+        <div class="reviewer">
+          <div class="reviewer-avatar">${r.name.split(' ').map(w=>w[0]).join('')}</div>
+          <div><div class="reviewer-name">${r.name}</div><div class="reviewer-date">${r.date}</div></div>
+        </div>
+        <div class="stars">${'⭐'.repeat(r.rating)}</div>
+      </div>
+      <div class="review-text">${r.text}</div>
+    </div>`).join('');
+  renderDetailSummary();
+}
+
+function changeGalleryImage(el) {
+  const main = document.getElementById('galleryMain');
+  if (main && el.src) {
+    main.src = el.src;
+  }
+}
+
+function openGallery() {
+  showToast('📸 Galeri foto hotel akan ditampilkan');
+}
+
+function selectRoom(idx) {
+  state.selectedRoom = state.selectedHotel.rooms[idx];
+  renderDetailSummary();
+  switchTab(null, 'tab-rooms', true);
+  showToast(`Kamar "${state.selectedRoom.name}" dipilih ✓`);
+}
+
+function renderDetailSummary() {
+  const h = state.selectedHotel, r = state.selectedRoom;
+  if (!r) return;
+  const nights = 3;
+  const total = r.price * nights;
+  document.getElementById('detailSummary').innerHTML = `
+    <div class="summary-row"><span>Hotel</span><span>${h.name}</span></div>
+    <div class="summary-row"><span>Kamar</span><span>${r.name}</span></div>
+    <div class="summary-row"><span>Check-in</span><span>1 Agu 2025</span></div>
+    <div class="summary-row"><span>Check-out</span><span>4 Agu 2025</span></div>
+    <div class="summary-row"><span>${nights} malam × Rp ${r.price.toLocaleString('id-ID')}</span><span>Rp ${(r.price*nights).toLocaleString('id-ID')}</span></div>
+    <div class="summary-row"><span>Pajak & biaya (10%)</span><span>Rp ${Math.round(total*0.1).toLocaleString('id-ID')}</span></div>
+    <div class="summary-total"><span>Total</span><span>Rp ${Math.round(total*1.1).toLocaleString('id-ID')}</span></div>
+  `;
+}
+
+function goToBooking() {
+  if (!state.user) { navigate('login'); showToast('Silakan masuk terlebih dahulu'); return; }
+  const h = state.selectedHotel, r = state.selectedRoom;
+  if (!r) { showToast('Pilih kamar terlebih dahulu'); return; }
+  const nights = 3;
+  document.getElementById('bookingHotelInfo').innerHTML = `
+    <strong>${h.name}</strong><br>
+    📍 ${h.loc}<br>
+    🛏️ ${r.name} · Check-in 1 Agu 2025 → Check-out 4 Agu 2025 (${nights} malam)
+  `;
+  document.getElementById('bookingSummary').innerHTML = buildSummaryHTML(r.price, nights);
+  navigate('booking');
+}
+
+function buildSummaryHTML(price, nights) {
+  const total = price * nights, tax = Math.round(total * 0.1);
+  return `
+    <div class="summary-row"><span>${nights} malam × Rp ${price.toLocaleString('id-ID')}</span><span>Rp ${total.toLocaleString('id-ID')}</span></div>
+    <div class="summary-row"><span>Pajak (10%)</span><span>Rp ${tax.toLocaleString('id-ID')}</span></div>
+    <div class="summary-total"><span>Total</span><span>Rp ${(total+tax).toLocaleString('id-ID')}</span></div>
+  `;
+}
+
+// ============================================================
+// BOOKING
+// ============================================================
+function goToPayment() {
+  const first = document.getElementById('guestFirst').value.trim();
+  const email = document.getElementById('guestEmail').value.trim();
+  if (!first || !email) { showToast('⚠️ Lengkapi data tamu terlebih dahulu'); return; }
+  const r = state.selectedRoom;
+  if (!r) { showToast('⚠️ Pilih kamar terlebih dahulu'); return; }
+  const nights = 3;
+  document.getElementById('paymentSummary').innerHTML = buildSummaryHTML(r.price, nights);
+  navigate('payment');
+  startTimer();
+}
+
+// ============================================================
+// PAYMENT
+// ============================================================
+let timerInterval = null;
+function startTimer() {
+  let secs = 14 * 60 + 59;
+  clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    secs--;
+    if (secs <= 0) { clearInterval(timerInterval); showToast('⏰ Waktu pembayaran habis'); return; }
+    const m = Math.floor(secs/60).toString().padStart(2,'0');
+    const s = (secs%60).toString().padStart(2,'0');
+    const el = document.getElementById('timerCount');
+    if (el) el.textContent = `${m}:${s}`;
+  }, 1000);
+}
+
+function selectPayment(el, method) {
+  document.querySelectorAll('.payment-method').forEach(e => e.classList.remove('selected'));
+  el.classList.add('selected');
+  const detail = document.getElementById('paymentDetail');
+  if (method === 'transfer') {
+    detail.innerHTML = `<h3>🏦 Instruksi Transfer Bank</h3>
+      <div style="background:var(--primary-light);border-radius:var(--radius-sm);padding:14px;margin-bottom:10px;">
+        <div style="font-size:12px;color:var(--primary);font-weight:600;text-transform:uppercase;letter-spacing:0.5px;">No. Rekening Tujuan</div>
+        <div style="font-size:22px;font-weight:700;color:var(--primary-dark);letter-spacing:2px;margin-top:4px;">0123 4567 8901</div>
+        <div style="font-size:13px;color:var(--text-muted);">a/n PT La Viera Hotel Indonesia · Bank BCA</div>
+      </div>
+      <div style="font-size:13px;color:var(--text-muted);line-height:1.7;">1. Transfer sesuai nominal total<br>2. Simpan bukti transfer<br>3. Konfirmasi dikirim 1×24 jam</div>`;
+  } else if (method === 'ewallet') {
+    detail.innerHTML = `<h3>📱 Pilih E-Wallet</h3>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;">
+        ${['GoPay','OVO','Dana','ShopeePay'].map(w=>`<div style="border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px;text-align:center;cursor:pointer;font-weight:500;font-size:14px;" onclick="showToast('${w} dipilih')">${w}</div>`).join('')}
+      </div>`;
+  } else {
+    detail.innerHTML = `<h3>💳 Data Kartu</h3>
+      <div style="display:flex;flex-direction:column;gap:12px;margin-top:8px;">
+        <input type="text" placeholder="Nomor Kartu" style="padding:10px 14px;border:1px solid var(--border);border-radius:var(--radius-sm);font-size:14px;outline:none;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <input type="text" placeholder="MM/YY" style="padding:10px 14px;border:1px solid var(--border);border-radius:var(--radius-sm);font-size:14px;outline:none;">
+          <input type="text" placeholder="CVV" style="padding:10px 14px;border:1px solid var(--border);border-radius:var(--radius-sm);font-size:14px;outline:none;">
+        </div>
+        <input type="text" placeholder="Nama Pemegang Kartu" style="padding:10px 14px;border:1px solid var(--border);border-radius:var(--radius-sm);font-size:14px;outline:none;">
+      </div>`;
+  }
+}
+
+function goToConfirmation() {
+  clearInterval(timerInterval);
+  const code = 'LVH-' + Math.floor(200000 + Math.random()*100000);
+  document.getElementById('confirmCode').textContent = code;
+  const h = state.selectedHotel, r = state.selectedRoom;
+  if (!r) { showToast('⚠️ Terjadi kesalahan'); return; }
+  const nights = 3, total = r.price * nights, tax = Math.round(total*0.1);
+  document.getElementById('confirmDetails').innerHTML = `
+    <div class="confirm-row"><span class="confirm-label">Hotel</span><span class="confirm-value">${h.name}</span></div>
+    <div class="confirm-row"><span class="confirm-label">Kamar</span><span class="confirm-value">${r.name}</span></div>
+    <div class="confirm-row"><span class="confirm-label">Check-in</span><span class="confirm-value">1 Agustus 2025</span></div>
+    <div class="confirm-row"><span class="confirm-label">Check-out</span><span class="confirm-value">4 Agustus 2025</span></div>
+    <div class="confirm-row"><span class="confirm-label">Durasi</span><span class="confirm-value">${nights} Malam</span></div>
+    <div class="confirm-row"><span class="confirm-label">Status</span><span class="status-badge status-confirmed">Berhasil</span></div>
+    <div class="confirm-row"><span class="confirm-label">Total Dibayar</span><span class="confirm-value" style="color:var(--primary-dark);font-size:18px;">Rp ${(total+tax).toLocaleString('id-ID')}</span></div>
+  `;
+  state.bookings.unshift({
+    code: code,
+    hotel: h.name,
+    checkin: '1 Agu 2025',
+    checkout: '4 Agu 2025',
+    total: `Rp ${(total+tax).toLocaleString('id-ID')}`,
+    status: 'confirmed'
+  });
+  navigate('confirmation');
+}
+
+// ============================================================
+// EXPORT FUNCTIONS
+// ============================================================
+function exportReportPDF() {
+  const bookings = state.bookings || [];
+  const wrapper = document.createElement('div');
+  wrapper.style.padding = '20px';
+  wrapper.style.fontFamily = 'Inter, sans-serif';
+  wrapper.style.background = 'white';
+  wrapper.style.color = '#1a3c5e';
+  
+  const title = document.createElement('h1');
+  title.textContent = '📊 Laporan La Viera Hotel';
+  title.style.color = '#1a3c5e';
+  title.style.borderBottom = '3px solid #c9a96e';
+  title.style.paddingBottom = '10px';
+  title.style.marginBottom = '20px';
+  wrapper.appendChild(title);
+  
+  const table = document.createElement('table');
+  table.style.width = '100%';
+  table.style.borderCollapse = 'collapse';
+  table.style.marginTop = '16px';
+  
+  const thead = document.createElement('thead');
+  const headerRow = document.createElement('tr');
+  const headers = ['Kode', 'Hotel', 'Check-in', 'Check-out', 'Total', 'Status'];
+  headers.forEach(h => {
+    const th = document.createElement('th');
+    th.textContent = h;
+    th.style.padding = '10px 12px';
+    th.style.textAlign = 'left';
+    th.style.borderBottom = '2px solid #c9a96e';
+    th.style.background = '#f4f6f9';
+    th.style.fontWeight = '600';
+    headerRow.appendChild(th);
+  });
+  thead.appendChild(headerRow);
+  table.appendChild(thead);
+  
+  const tbody = document.createElement('tbody');
+  bookings.forEach(b => {
+    const tr = document.createElement('tr');
+    const statusMap = { confirmed:'Dikonfirmasi', pending:'Menunggu', done:'Selesai', cancelled:'Dibatalkan' };
+    const data = [b.code, b.hotel, b.checkin, b.checkout, b.total, statusMap[b.status] || b.status];
+    data.forEach(d => {
+      const td = document.createElement('td');
+      td.textContent = d;
+      td.style.padding = '8px 12px';
+      td.style.borderBottom = '1px solid #dce1e6';
+      tr.appendChild(td);
+    });
+    tbody.appendChild(tr);
+  });
+  table.appendChild(tbody);
+  wrapper.appendChild(table);
+  
+  const footer = document.createElement('p');
+  footer.textContent = `Dicetak: ${new Date().toLocaleString('id-ID')} | Total Booking: ${bookings.length}`;
+  footer.style.marginTop = '20px';
+  footer.style.color = '#7f8c8d';
+  footer.style.fontSize = '12px';
+  wrapper.appendChild(footer);
+  
+  html2pdf().set({
+    margin: [15, 15],
+    filename: `Laporan_LaVieraHotel_${new Date().toISOString().slice(0,10)}.pdf`,
+    image: { type: 'jpeg', quality: 0.98 },
+    html2canvas: { scale: 2, letterRendering: true },
+    jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+  }).from(wrapper).save().then(() => {
+    showToast('✅ Laporan PDF berhasil diunduh!');
+  }).catch(err => {
+    showToast('⚠️ Gagal mengunduh PDF');
+  });
+}
+
+function exportReportCSV() {
+  const bookings = state.bookings || [];
+  const headers = ['Kode', 'Hotel', 'Check-in', 'Check-out', 'Total', 'Status'];
+  const statusMap = { confirmed:'Dikonfirmasi', pending:'Menunggu', done:'Selesai', cancelled:'Dibatalkan' };
+  
+  const rows = bookings.map(b => [
+    b.code, b.hotel, b.checkin, b.checkout, b.total, statusMap[b.status] || b.status
+  ]);
+  
+  const csvContent = [headers.join(','), ...rows.map(row => row.join(','))].join('\n');
+  const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(blob);
+  link.download = `Laporan_LaVieraHotel_${new Date().toISOString().slice(0,10)}.csv`;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  URL.revokeObjectURL(link.href);
+  showToast('✅ Laporan CSV berhasil diunduh!');
+}
+
+function downloadInvoicePDF() {
+  const element = document.querySelector('.confirm-card') || document.body;
+  html2pdf().set({
+    margin: [15, 15],
+    filename: `Invoice_${document.getElementById('confirmCode')?.textContent || 'LVH'}.pdf`,
+    image: { type: 'jpeg', quality: 0.98 },
+    html2canvas: { scale: 2 },
+    jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+  }).from(element).save().then(() => {
+    showToast('✅ Invoice PDF berhasil diunduh!');
+  }).catch(() => {
+    window.print();
+  });
+}
+
+// ============================================================
+// DASHBOARD
+// ============================================================
+function renderDashboard() {
+  if (!state.user) return;
+  const n = state.user.name;
+  document.getElementById('dashUserName').textContent = n.split(' ')[0];
+  document.getElementById('sidebarName').textContent = n;
+  document.getElementById('sidebarAvatar').textContent = n.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+
+  const recent = state.bookings.slice(0,3);
+  document.getElementById('recentBookings').innerHTML = recent.map(b => `
+    <tr>
+      <td>${b.hotel}</td><td>${b.checkin}</td><td>2 Orang</td><td>${b.total}</td>
+      <td><span class="status-badge status-${b.status}">${{confirmed:'Dikonfirmasi',pending:'Menunggu',done:'Selesai',cancelled:'Dibatalkan'}[b.status] || 'Dikonfirmasi'}</span></td>
+    </tr>`).join('');
+
+  document.getElementById('allBookings').innerHTML = state.bookings.map(b => `
+    <tr>
+      <td style="font-weight:600;color:var(--primary)">${b.code}</td>
+      <td>${b.hotel}</td><td>${b.checkin}</td><td>${b.checkout}</td><td>${b.total}</td>
+      <td><span class="status-badge status-${b.status}">${{confirmed:'Dikonfirmasi',pending:'Menunggu',done:'Selesai',cancelled:'Dibatalkan'}[b.status] || 'Dikonfirmasi'}</span></td>
+      <td>${b.status==='done'?`<button class="nav-btn" onclick="navigate('review')" style="font-size:12px;padding:4px 12px;">⭐ Ulasan</button>`:'–'}</td>
+    </tr>`).join('');
+
+  const favs = hotels.slice(0,3);
+  document.getElementById('favHotels').innerHTML = favs.map(h => `
+    <div class="hotel-card" onclick="openHotelDetail(${h.id})">
+      <div class="hotel-img ${h.imgClass}"></div>
+      <div class="hotel-info">
+        <div class="hotel-name">${h.name}</div>
+        <div class="hotel-loc">📍 ${h.loc}</div>
+        <div class="stars">${'⭐'.repeat(h.stars)} ${h.rating}</div>
+        <div class="hotel-price">Rp ${h.price.toLocaleString('id-ID')} <span>/ malam</span></div>
+      </div>
+    </div>`).join('');
+}
+
+function switchDashTab(id, el) {
+  document.querySelectorAll('.dash-tab').forEach(t => t.style.display='none');
+  const target = document.getElementById('dash-'+id);
+  if (target) target.style.display='block';
+  if (el) {
+    document.querySelectorAll('.sidebar-item').forEach(i => i.classList.remove('active'));
+    el.classList.add('active');
+  }
+}
+
+function saveProfile() {
+  const first = document.getElementById('profileFirst').value;
+  if (state.user) {
+    state.user.name = first + ' ' + (document.getElementById('profileLast').value || '');
+    state.user.email = document.getElementById('profileEmail').value;
+    updateNavUser();
+    renderDashboard();
+  }
+  showToast('✅ Profil berhasil diperbarui!');
+}
+
+function changePassword() {
+  const old = document.getElementById('oldPass').value;
+  const newP = document.getElementById('newPass').value;
+  const confirm = document.getElementById('confirmPass').value;
+  if (!old || !newP || !confirm) { showToast('⚠️ Isi semua field password'); return; }
+  if (newP !== confirm) { showToast('⚠️ Password baru tidak cocok'); return; }
+  if (newP.length < 8) { showToast('⚠️ Password minimal 8 karakter'); return; }
+  showToast('🔑 Password berhasil diubah!');
+  document.getElementById('oldPass').value = '';
+  document.getElementById('newPass').value = '';
+  document.getElementById('confirmPass').value = '';
+}
+
+// ============================================================
+// ADMIN
+// ============================================================
+function renderAdmin() {
+  document.getElementById('adminBookings').innerHTML = state.bookings.slice(0,5).map(b => `
+    <tr>
+      <td style="font-weight:600;color:var(--primary)">${b.code}</td>
+      <td>${state.user?.name || 'Admin'}</td>
+      <td>${b.hotel}</td><td>${b.checkin}</td><td>${b.total}</td>
+      <td><span class="status-badge status-${b.status}">${{confirmed:'Dikonfirmasi',pending:'Menunggu',done:'Selesai',cancelled:'Dibatalkan'}[b.status] || 'Dikonfirmasi'}</span></td>
+      <td>
+        <select onchange="updateBookingStatus(this, '${b.code}')" style="font-size:12px;padding:3px 8px;border:1px solid var(--border);border-radius:4px;outline:none;">
+          <option value="">Ubah</option>
+          <option value="pending">Pending</option>
+          <option value="confirmed">Confirmed</option>
+          <option value="cancelled">Cancelled</option>
+          <option value="done">Selesai</option>
+        </select>
+      </td>
+    </tr>`).join('');
+
+  document.getElementById('adminAllBookings').innerHTML = state.bookings.map(b => `
+    <tr>
+      <td style="font-weight:600;color:var(--primary)">${b.code}</td>
+      <td>${state.user?.name || 'Admin'}</td>
+      <td>${b.hotel}</td><td>${b.checkin}</td><td>${b.checkout}</td><td>${b.total}</td>
+      <td><span class="status-badge status-${b.status}">${{confirmed:'Dikonfirmasi',pending:'Menunggu',done:'Selesai',cancelled:'Dibatalkan'}[b.status] || 'Dikonfirmasi'}</span></td>
+      <td>
+        <select onchange="updateBookingStatus(this, '${b.code}')" style="font-size:12px;padding:3px 8px;border:1px solid var(--border);border-radius:4px;outline:none;">
+          <option value="">Ubah</option>
+          <option value="pending">Pending</option>
+          <option value="confirmed">Confirmed</option>
+          <option value="cancelled">Cancelled</option>
+          <option value="done">Selesai</option>
+        </select>
+      </td>
+    </tr>`).join('');
+
+  document.getElementById('adminHotelList').innerHTML = hotels.map(h => `
+    <tr>
+      <td><strong>${h.name}</strong></td>
+      <td>${h.loc}</td>
+      <td>${'⭐'.repeat(h.stars)}</td>
+      <td>Rp ${h.price.toLocaleString('id-ID')}</td>
+      <td>
+        <button class="nav-btn" style="font-size:12px;padding:3px 10px;" onclick="deleteHotel(${h.id})">🗑️ Hapus</button>
+      </td>
+    </tr>`).join('');
+
+  document.getElementById('adminRoomList').innerHTML = roomData.map((r, i) => `
+    <tr>
+      <td>${r.hotel}</td>
+      <td><strong>${r.name}</strong></td>
+      <td>${r.desc}</td>
+      <td>Rp ${r.price.toLocaleString('id-ID')}</td>
+      <td>
+        <button class="nav-btn" style="font-size:12px;padding:3px 10px;" onclick="deleteRoom(${i})">🗑️ Hapus</button>
+      </td>
+    </tr>`).join('');
+}
+
+function updateBookingStatus(select, code) {
+  const status = select.value;
+  if (!status) return;
+  const booking = state.bookings.find(b => b.code === code);
+  if (booking) {
+    booking.status = status;
+    showToast(`✅ Status booking ${code} diubah menjadi ${status}`);
+    renderAdmin();
+  }
+}
+
+function addHotel() {
+  const name = document.getElementById('adminHotelName').value.trim();
+  const loc = document.getElementById('adminHotelLoc').value.trim();
+  const stars = parseInt(document.getElementById('adminHotelStars').value);
+  const price = parseInt(document.getElementById('adminHotelPrice').value);
+  const desc = document.getElementById('adminHotelDesc').value.trim();
+  if (!name || !loc || !price) { showToast('⚠️ Isi semua field hotel'); return; }
+  
+  const newHotel = {
+    id: hotels.length + 1,
+    name, loc, stars, price, rating: 4.0, badge: 'New',
+    imgClass: 'hotel-img-1', resultImg: 'result-img-1',
+    tags: ['WiFi'],
+    facilities: ['📶 WiFi Gratis'],
+    description: desc || 'Hotel baru dengan pelayanan terbaik.',
+    gallery: ['https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800&h=500&fit=crop'],
+    rooms: [{name:'Kamar Standard',desc:'1 Queen Bed · 28m²',price:price, img:'https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=400&h=300&fit=crop'}]
+  };
+  hotels.push(newHotel);
+  roomData.push({ hotel: name, ...newHotel.rooms[0] });
+  showToast(`✅ Hotel "${name}" berhasil ditambahkan!`);
+  renderAdmin();
+  renderHotelGrid();
+  document.getElementById('adminHotelName').value = '';
+  document.getElementById('adminHotelLoc').value = '';
+  document.getElementById('adminHotelPrice').value = '';
+  document.getElementById('adminHotelDesc').value = '';
+}
+
+function deleteHotel(id) {
+  if (!confirm('Yakin ingin menghapus hotel ini?')) return;
+  hotels = hotels.filter(h => h.id !== id);
+  roomData = roomData.filter(r => r.hotel !== hotels.find(h => h.id === id)?.name);
+  showToast('🗑️ Hotel berhasil dihapus');
+  renderAdmin();
+  renderHotelGrid();
+}
+
+function addRoom() {
+  const name = document.getElementById('adminRoomName').value.trim();
+  const hotel = document.getElementById('adminRoomHotel').value;
+  const desc = document.getElementById('adminRoomDesc').value.trim();
+  const price = parseInt(document.getElementById('adminRoomPrice').value);
+  if (!name || !desc || !price) { showToast('⚠️ Isi semua field kamar'); return; }
+  
+  const newRoom = { hotel, name, desc, price, img: 'https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=400&h=300&fit=crop' };
+  roomData.push(newRoom);
+  const hotelObj = hotels.find(h => h.name === hotel);
+  if (hotelObj) {
+    hotelObj.rooms.push({ name, desc, price, img: 'https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=400&h=300&fit=crop' });
+  }
+  showToast(`✅ Kamar "${name}" berhasil ditambahkan!`);
+  renderAdmin();
+  document.getElementById('adminRoomName').value = '';
+  document.getElementById('adminRoomDesc').value = '';
+  document.getElementById('adminRoomPrice').value = '';
+}
+
+function deleteRoom(index) {
+  if (!confirm('Yakin ingin menghapus kamar ini?')) return;
+  const room = roomData[index];
+  const hotelObj = hotels.find(h => h.name === room.hotel);
+  if (hotelObj) {
+    hotelObj.rooms = hotelObj.rooms.filter(r => r.name !== room.name);
+  }
+  roomData.splice(index, 1);
+  showToast('🗑️ Kamar berhasil dihapus');
+  renderAdmin();
+}
+
+function showAdminSection(section, el) {
+  document.querySelectorAll('.admin-sidebar-item').forEach(i => i.classList.remove('active'));
+  if (el) el.classList.add('active');
+
+  document.querySelectorAll('.admin-sub-page').forEach(p => p.classList.remove('active'));
+  const target = document.getElementById('admin-' + section);
+  if (target) {
+    target.classList.add('active');
+    if (section === 'dashboard' || section === 'hotels' || section === 'rooms' || section === 'bookings') renderAdmin();
+  } else {
+    showToast(`📋 Halaman ${section} sedang dikembangkan`);
+  }
+}
+
+// ============================================================
+// AUTH
+// ============================================================
+function doLogin() {
+  const email = document.getElementById('loginEmail').value.trim();
+  const pass = document.getElementById('loginPassword').value.trim();
+  if (!email || !pass) { showToast('⚠️ Isi email dan password'); return; }
+  state.user = { name: email.split('@')[0].charAt(0).toUpperCase() + email.split('@')[0].slice(1), email };
+  updateNavUser();
+  showToast('✅ Berhasil masuk!');
+  navigate('home');
+}
+
+function doRegister() {
+  const first = document.getElementById('regFirst').value.trim();
+  const email = document.getElementById('regEmail').value.trim();
+  if (!first || !email) { showToast('⚠️ Lengkapi semua field'); return; }
+  document.getElementById('otpEmail').textContent = email;
+  state.pendingUser = { name: first + ' ' + (document.getElementById('regLast').value.trim() || ''), email };
+  navigate('otp');
+}
+
+function doVerifyOtp() {
+  const inputs = document.querySelectorAll('.otp-input');
+  const code = Array.from(inputs).map(i=>i.value).join('');
+  if (code.length < 6) { showToast('⚠️ Masukkan 6 digit OTP'); return; }
+  state.user = state.pendingUser;
+  updateNavUser();
+  showToast('✅ Verifikasi berhasil! Akun aktif.');
+  navigate('home');
+}
+
+function otpMove(el, idx) {
+  if (el.value.length === 1) {
+    const next = document.querySelectorAll('.otp-input')[idx];
+    if (next) next.focus();
+  }
+}
+
+function doLogout() {
+  state.user = null;
+  document.getElementById('navLinks').style.display='flex';
+  document.getElementById('navUser').style.display='none';
+  showToast('Berhasil keluar');
+  navigate('home');
+}
+
+function updateNavUser() {
+  document.getElementById('navLinks').style.display='none';
+  document.getElementById('navUser').style.display='flex';
+  const initials = state.user.name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+  document.getElementById('navAvatar').textContent = initials;
+  document.getElementById('navName').textContent = state.user.name.split(' ')[0];
+}
+
+// ============================================================
+// TABS
+// ============================================================
+function switchTab(btn, targetId, noScroll) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  else {
+    document.querySelectorAll('.tab-btn').forEach(b => {
+      if (b.getAttribute('onclick') && b.getAttribute('onclick').includes(targetId)) b.classList.add('active');
+    });
+  }
+  const target = document.getElementById(targetId);
+  if (target) target.classList.add('active');
+}
+
+// ============================================================
+// REVIEW
+// ============================================================
+let selectedStars = 4;
+const ratingLabels = ['', 'Buruk', 'Kurang', 'Cukup', 'Baik', 'Sangat Baik'];
+
+function selectStar(n) {
+  selectedStars = n;
+  document.querySelectorAll('.star-btn').forEach((s,i) => {
+    s.classList.toggle('active', i < n);
+  });
+  document.getElementById('ratingLabel').textContent = ratingLabels[n] || 'Sangat Baik';
+}
+
+function submitReview() {
+  const title = document.getElementById('reviewTitle').value.trim();
+  const comment = document.getElementById('reviewComment').value.trim();
+  if (!comment) { showToast('⚠️ Tulis komentar terlebih dahulu'); return; }
+  state.reviews.unshift({
+    name: state.user?.name || 'Anonim',
+    date: new Date().toLocaleDateString('id-ID', { day:'numeric', month:'long', year:'numeric' }),
+    rating: selectedStars,
+    text: comment + (title ? ` (${title})` : '')
+  });
+  showToast('⭐ Ulasan berhasil dikirim! Terima kasih.');
+  setTimeout(() => navigate('dashboard'), 1500);
+}
+
+// ============================================================
+// TOAST
+// ============================================================
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(t._timeout);
+  t._timeout = setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+// ============================================================
+// INIT
+// ============================================================
+renderHotelGrid();
+
+// Admin mode: klik logo 3x
+let logoClicks = 0;
+document.querySelector('.logo').addEventListener('click', function(e) {
+  logoClicks++;
+  if (logoClicks >= 3) {
+    logoClicks = 0;
+    state.user = { name: 'Admin La Viera Hotel', email: 'admin@lavierahotel.com' };
+    updateNavUser();
+    navigate('admin');
+    renderAdmin();
+    showToast('🔐 Mode Admin aktif');
+  }
+});
+
+// Hide bottom nav on non-mobile
+if (window.innerWidth > 768) {
+  document.getElementById('bottomNav').style.display = 'none';
+}
+window.addEventListener('resize', function() {
+  const nav = document.getElementById('bottomNav');
+  if (window.innerWidth <= 768) {
+    nav.style.display = 'flex';
+  } else {
+    nav.style.display = 'none';
+  }
+});
+</script>
+</body>
+</html>
